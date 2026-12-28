@@ -1,81 +1,983 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1431"><title>Catch that Boat! · My Sea</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#272351,#0a1025 65%);color:#f6f4e9;font:600 1rem/1.4 system-ui,sans-serif;min-height:100svh}main{width:min(100%,480px);margin:auto;padding:8px 12px 14px}nav,.hud,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px}a{color:#a8ebe4;font-size:.8rem}nav .langpick{margin:0}h1{font:bold italic clamp(2.2rem,8vw,3.6rem)/1 Georgia,serif;letter-spacing:-.055em;margin:8px 0;color:#fff4cb}.stage{position:relative;overflow:hidden;border:2px solid #598b9e;border-radius:20px;background:#11364a}canvas{width:100%;height:clamp(260px,53svh,480px);display:block;touch-action:none}.hud{padding:6px 4px;color:#a6f8e0;font:700 .85rem/1.4 monospace}.hud button{padding:5px 10px;font-size:.8rem}.overlay{position:absolute;inset:0;background:linear-gradient(#111738e8,#122e49f7);display:grid;align-content:center;justify-items:center;padding:16px;text-align:center;overflow:auto}.overlay h2{font:italic bold 1.6rem Georgia,serif;color:#ffdf89;margin:0}.overlay p{max-width:35ch;margin:8px 0;font-size:.93rem}.overlay button{margin-top:10px}button{cursor:pointer;background:#20334e;color:#fff2cd;border:1px solid #6e8b9a;border-radius:12px;padding:10px 16px;font:inherit;touch-action:manipulation}.accent{background:#ffce70;color:#2d2032;border-color:#ffe6a3}.controls{margin-top:8px}.controls button{flex:1;min-height:46px}.controls .accent{flex:1.6}.controls button:disabled{opacity:.48}button:focus-visible,a:focus-visible{outline:3px solid #ff8caf}#radio{min-height:1.6rem;margin:5px 2px;color:#ffe0a1;font-size:.9rem}[hidden]{display:none!important}
-</style></head><body><main><nav><a href="../narna-games/" id="back"></a><div class="langbox"></div></nav><h1 id="title"></h1><div class="hud"><span id="score"></span><button id="pause"></button></div><div class="stage"><canvas id="sea" width="360" height="400" aria-label="My Sea"></canvas><div class="overlay" id="over"><h2 id="cap"></h2><p id="lead"></p><p id="rules"></p><button id="start" class="accent"></button></div></div><div class="controls"><button id="left">◀</button><button id="call" class="accent"></button><button id="right">▶</button></div><div id="radio" role="status"></div></main>
-<script>const copy={"en":["Catch that Boat!","Mr. Yongyut sent one bubble and fled the chat. You’re his otter half. Go get him.","Steer left or right. Dodge the chat bubbles. When Boat pulls alongside, line up and shout! Catch him three times before you run out of hearts.","Launch the otter","Left","Right","BOAT!","Pause","Resume","Play again","All games","Spotted","Too far! Wait for him to pull alongside.","Wrong lane! Follow his wake.","HE SAW THAT.","Five more minutes, he said.","Rebellion cancelled. Temporarily.","GREEK GOD, LEGEND.","Boat escaped the chat","You caught our husband!","He finally replied. Three chases for one 🫧.","The otter half requests a rematch.","LINE is typing…","TEMPLE POLICE","99+ MESSAGES","FIVE MORE MINUTES","NOW!","He slipped away. Watch for his wake!"],"pt":["Pega esse Boat!","O senhor Yongyut mandou uma bolha e fugiu do chat. Você é a metade lontra dele. Vai buscar!","Vá para os lados e desvie das mensagens. Quando o Boat emparelhar, entre na faixa dele e grite! Pegue o maridão três vezes antes que os corações acabem.","Soltar a lontra","Esquerda","Direita","BOAT!","Pausar","Continuar","Jogar de novo","Todos os jogos","Flagras","Tá longe! Espere ele chegar do seu lado.","Faixa errada! Siga o rastro dele.","ELE VISUALIZOU.","Só mais cinco minutinhos, ele disse.","Rebelião cancelada. Por enquanto.","DEUS GREGO, LENDA.","Boat fugiu do chat","Pegou o maridão!","Ele respondeu. Três perseguições pra ganhar um 🫧.","A metade lontra exige revanche.","O LINE está digitando…","FISCAL DO TEMPLO","99+ MENSAGENS","SÓ MAIS 5 MINUTOS","AGORA!","Ele escapou. Olha o rastro na água!"],"es":["¡Atrapa a Boat!","El señor Yongyut mandó una burbuja y huyó del chat. Eres su media nutria. ¡A por él!","Muévete a los lados y esquiva los mensajes. Cuando Boat esté a tu altura, ponte en su carril y grita. ¡Atrápalo tres veces antes de perder los corazones!","Soltar la nutria","Izquierda","Derecha","¡BOAT!","Pausa","Seguir","Volver a jugar","Todos los juegos","Encuentros","¡Está lejos! Espera a que se acerque.","¡Otro carril! Sigue su estela.","LO HA LEÍDO.","Solo cinco minutos más, dijo.","Rebelión cancelada. Por ahora.","DIOS GRIEGO, LEYENDA.","Boat escapó del chat","¡Atrapaste a nuestro marido!","Por fin contestó. Tres persecuciones por un 🫧.","La media nutria pide revancha.","LINE está escribiendo…","POLICÍA DEL TEMPLO","99+ MENSAJES","CINCO MINUTOS MÁS","¡AHORA!","¡Se escapó! Busca su estela."],"th":["ตามจับโบ๊ท!","คุณยงยุทธส่งฟองอากาศมาแล้วหายจากแชท ถึงตานากคู่ใจออกตามหาแล้ว!","ขยับซ้ายขวาหลบข้อความ พอโบ๊ทลอยมาใกล้ ให้เข้าเลนเดียวกันแล้วกดเรียก จับให้ได้สามครั้งก่อนหัวใจหมด","ปล่อยนากลงทะเล","ซ้าย","ขวา","โบ๊ท!","พัก","เล่นต่อ","เล่นอีกครั้ง","เกมทั้งหมด","เจอแล้ว","ยังไกลอยู่ รอให้เขาลอยมาใกล้ก่อน","ผิดเลน! ตามรอยคลื่นไป","อ่านแล้ว!","เขาบอกว่าขออีกห้านาที","เลิกกบฏชั่วคราว","เทพกรีกในตำนาน!","โบ๊ทหนีออกจากแชทแล้ว","จับคุณสามีได้แล้ว!","ในที่สุดก็ตอบ ตามตั้งสามรอบเพื่อ 🫧 เดียว","นากคู่ใจขอแก้มือ","LINE กำลังพิมพ์…","ตำรวจวิหาร","99+ ข้อความ","ขออีก 5 นาที","ตอนนี้เลย!","หนีไปแล้ว! มองหารอยคลื่นนะ"]};</script><script src="../shared/lang.js"></script><script>
-const el=id=>document.getElementById(id), canvas=el('sea'), ctx=canvas.getContext('2d');
-const T=n=>copy[window.LANG||'en'][n], lanes=[68,180,292], playerY=315;
-let mode='ready', lane=1, x=180, hp=3, catches=0, time=0, wave=0, nextWave=1, boat=null, nextBoat=5, hazards=[], shield=0, cooldown=0, msg=21, last=0, frame=0;
-function ui(){
-  el('back').textContent='← '+T(10);el('title').textContent=T(0);
-  el('score').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp)+'　·　'+T(11)+' '+catches+'/3';
-  el('pause').textContent=T(7);el('pause').disabled=mode!=='play';
-  el('call').textContent=T(6);el('left').ariaLabel=T(4);el('right').ariaLabel=T(5);
-  for(const id of ['left','right','call'])el(id).disabled=mode!=='play';
-  el('radio').textContent=mode==='play'?T(msg):'';
-  el('over').hidden=mode==='play';el('cap').textContent=mode==='won'?T(19):mode==='lost'?T(18):mode==='paused'?T(7):'🌊 MY SEA';
-  el('lead').textContent=mode==='won'?T(20):mode==='lost'?T(21):mode==='paused'?'⚓':T(1);
-  el('rules').textContent=mode==='ready'||mode==='paused'?T(2):'';
-  el('start').textContent=mode==='paused'?T(8):mode==='ready'?T(3):T(9);
-}
-function say(i){msg=i;el('radio').textContent=T(i)}
-function play(){
-  if(mode!=='paused'){lane=1;x=180;hp=3;catches=0;time=0;wave=0;nextWave=1;nextBoat=4;boat=null;hazards=[];shield=0;cooldown=0;msg=22}
-  mode='play';last=0;ui();cancelAnimationFrame(frame);frame=requestAnimationFrame(loop);
-}
-function stop(state){mode=state;cancelAnimationFrame(frame);ui();el('start').focus()}
-function steer(dir){if(mode==='play')lane=Math.max(0,Math.min(2,lane+dir))}
-function shout(){
-  if(mode!=='play'||cooldown>0)return;cooldown=.35;
-  if(!boat||Math.abs(boat.y-playerY)>52){say(12);return}
-  if(Math.abs(x-lanes[boat.lane])>49){say(13);return}
-  catches++;boat=null;nextBoat=time+4;shield=.7;msg=14+catches;ui();if(catches===3)stop('won');
-}
-function hit(){hp--;shield=1.35;msg=14;ui();if(!hp)stop('lost')}
-function tick(dt){
-  time+=dt;shield=Math.max(0,shield-dt);cooldown=Math.max(0,cooldown-dt);
-  x+=(lanes[lane]-x)*(1-Math.exp(-14*dt));
-  if(!boat&&time>=nextBoat){boat={lane:Math.floor(Math.random()*3),y:-35};hazards=hazards.filter(h=>h.lane!==boat.lane)}
-  if(time>=nextWave){
-    const possible=[0,1,2].filter(i=>!boat||i!==boat.lane);
-    hazards.push({lane:possible[Math.floor(Math.random()*possible.length)],y:-18,type:wave%3});
-    wave++;nextWave=time+1.3-catches*.12;
-  }
-  for(const h of hazards){h.y+=dt*(99+15*catches);if(!shield&&Math.abs(h.y-playerY)<23&&Math.abs(lanes[h.lane]-x)<46){h.y=450;hit();if(mode!=='play')return}}
-  hazards=hazards.filter(h=>h.y<425);
-  if(boat){boat.y+=dt*(Math.abs(boat.y-playerY)<53?39:97);if(boat.y>430){boat=null;nextBoat=time+2.4;say(27)}}
-}
-function oval(px,py,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(px,py,rx,ry,0,0,2*Math.PI);ctx.fill()}
-function label(txt,px,py,size,color){ctx.fillStyle=color;ctx.font='bold '+size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(txt,px,py,101)}
-function otter(px,py){
-  oval(px,py+12,26,10,'#61e2c7');oval(px,py+5,14,18,'#a76645');
-  for(const dx of [-11,11])oval(px+dx,py-14,5,6,'#b47a52');
-  oval(px,py-7,16,14,'#bd845c');oval(px,py-3,10,7,'#ffddb0');
-  for(const dx of [-6,6])oval(px+dx,py-9,1.8,2,'#271b30');
-  oval(px,py-5,2.8,2,'#322036');oval(px-16,py+5,5,4,'#e4af79');oval(px+16,py+5,5,4,'#e4af79');
-}
-function draw(){
-  const w=canvas.clientWidth||360,h=canvas.clientHeight||400,dpr=Math.min(devicePixelRatio||1,2);
-  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
-  ctx.setTransform(canvas.width/360,0,0,canvas.height/400,0,0);
-  const sea=ctx.createLinearGradient(0,0,0,400);sea.addColorStop(0,'#182546');sea.addColorStop(1,'#116461');ctx.fillStyle=sea;ctx.fillRect(0,0,360,400);
-  for(let i=0;i<33;i++){const px=(i*83)%360,py=(i*53+time*47)%408;ctx.strokeStyle='#71dcca55';ctx.beginPath();ctx.moveTo(px,py);ctx.quadraticCurveTo(px+6,py+3,px+13,py);ctx.stroke()}
-  ctx.setLineDash([4,14]);ctx.strokeStyle='#b5ece03b';
-  for(const px of [124,236]){ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,400);ctx.stroke()}ctx.setLineDash([]);
-  for(const h of hazards){const px=lanes[h.lane];ctx.fillStyle=['#b94667','#8150a1','#994c40'][h.type];ctx.beginPath();ctx.roundRect(px-49,h.y-13,98,27,7);ctx.fill();label(T(23+h.type),px,h.y+4,10,'white')}
-  if(boat){
-    const px=lanes[boat.lane],py=boat.y;oval(px,py+12,25,10,'#86ddd1');oval(px,py+6,22,10,'#ffb854');oval(px,py-6,11,12,'#f1c19b');oval(px,py-15,12,6,'#30213c');
-    ctx.fillStyle='#2c2944';ctx.fillRect(px-10,py-9,20,4);label('BOAT',px,py+10,8,'#342742');
-    if(Math.abs(py-playerY)<53)label(T(26),px,py-26,13,'#ffe078');
-  }
-  if(!shield||Math.floor(time*12)%2===0)otter(x,playerY);
-}
-function loop(now){if(mode!=='play')return;tick(last?Math.min(.05,(now-last)/1000):0);last=now;draw();if(mode==='play')frame=requestAnimationFrame(loop)}
-el('start').onclick=play;el('pause').onclick=()=>stop('paused');el('left').onclick=()=>steer(-1);el('right').onclick=()=>steer(1);el('call').onclick=shout;
-document.addEventListener('keydown',e=>{if(mode!=='play'||e.target.closest('.langbox'))return;if(['ArrowLeft','ArrowRight',' ','Escape'].includes(e.key)){e.preventDefault();if(e.repeat)return;if(e.key===' ')shout();else if(e.key==='Escape')stop('paused');else steer(e.key==='ArrowLeft'?-1:1)}});
-let touchX=null;canvas.onpointerdown=e=>{touchX=e.clientX;canvas.setPointerCapture(e.pointerId)};
-canvas.onpointerup=e=>{if(mode==='play'&&touchX!==null){const dx=e.clientX-touchX;if(Math.abs(dx)>18)steer(Math.sign(dx));else shout()}touchX=null};canvas.onpointercancel=()=>{touchX=null};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')stop('paused')});
-window.onLang=()=>{ui();draw()};window.addEventListener('resize',draw);
-</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1431" />
+    <title>Catch that Boat! · My Sea</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at top, #272351, #0a1025 65%);
+        color: #f6f4e9;
+        font:
+          600 1rem/1.4 system-ui,
+          sans-serif;
+        min-height: 100svh;
+      }
+      main {
+        width: min(100%, 480px);
+        margin: auto;
+        padding: 8px 12px 14px;
+      }
+      nav,
+      .hud,
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      a {
+        color: #a8ebe4;
+        font-size: 0.8rem;
+      }
+      nav .langpick {
+        margin: 0;
+      }
+      h1 {
+        font:
+          bold italic clamp(2.2rem, 8vw, 3.6rem)/1 Georgia,
+          serif;
+        letter-spacing: -0.055em;
+        margin: 8px 0;
+        color: #fff4cb;
+      }
+      .stage {
+        position: relative;
+        overflow: hidden;
+        border: 2px solid #598b9e;
+        border-radius: 20px;
+        background: #11364a;
+      }
+      canvas {
+        width: 100%;
+        height: clamp(260px, 53svh, 480px);
+        display: block;
+        touch-action: none;
+      }
+      .hud {
+        padding: 6px 4px;
+        color: #a6f8e0;
+        font: 700 0.85rem/1.4 monospace;
+      }
+      .hud button {
+        padding: 5px 10px;
+        font-size: 0.8rem;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#111738e8, #122e49f7);
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        padding: 16px;
+        text-align: center;
+        overflow: auto;
+      }
+      .overlay h2 {
+        font:
+          italic bold 1.6rem Georgia,
+          serif;
+        color: #ffdf89;
+        margin: 0;
+      }
+      .overlay p {
+        max-width: 35ch;
+        margin: 8px 0;
+        font-size: 0.93rem;
+      }
+      .overlay button {
+        margin-top: 10px;
+      }
+      button {
+        cursor: pointer;
+        background: #20334e;
+        color: #fff2cd;
+        border: 1px solid #6e8b9a;
+        border-radius: 12px;
+        padding: 10px 16px;
+        font: inherit;
+        touch-action: manipulation;
+      }
+      .accent {
+        background: #ffce70;
+        color: #2d2032;
+        border-color: #ffe6a3;
+      }
+      .controls {
+        margin-top: 8px;
+      }
+      .controls button {
+        flex: 1;
+        min-height: 46px;
+      }
+      .controls .accent {
+        flex: 1.6;
+      }
+      .controls button:disabled {
+        opacity: 0.48;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #ff8caf;
+      }
+      #radio {
+        min-height: 1.6rem;
+        margin: 5px 2px;
+        color: #ffe0a1;
+        font-size: 0.9rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      body {
+        background: radial-gradient(ellipse at 50% 25%, #204967, #091c33 65%);
+        font-family: ui-rounded, system-ui, sans-serif;
+      }
+      main {
+        width: min(100%, 484px);
+        padding: 12px 12px 0;
+      }
+      h1 {
+        text-align: center;
+        color: #fff3cb;
+        text-shadow:
+          0 4px #be5546,
+          0 6px #142039;
+        font-size: clamp(2rem, 5.7svh, 3.4rem);
+        margin: 6px auto 10px;
+      }
+      .stage {
+        border: 3px solid #b3f3ea;
+        box-shadow:
+          0 6px #0b1127,
+          0 16px 50px #030d2455;
+      }
+      canvas {
+        height: clamp(320px, min(63svh, 125vw), 546px);
+      }
+      .overlay {
+        background: linear-gradient(
+          transparent 24%,
+          #082541ca 51%,
+          #081c36 95%
+        );
+        align-content: end;
+        padding: 14px 18px;
+        gap: 5px;
+      }
+      .overlay p {
+        margin: 0;
+        font-size: clamp(0.79rem, 1.9svh, 0.98rem);
+        font-weight: 500;
+      }
+      .overlay h2 {
+        font: 800 1.25rem system-ui;
+      }
+      .overlay button {
+        margin: 2px auto 4px;
+      }
+      .accent {
+        background: #ffc568;
+        border: 2px solid #ffe29b;
+        box-shadow: 0 4px #bf573e;
+        font-weight: 900;
+        border-radius: 16px;
+      }
+      button:active {
+        transform: translateY(2px);
+      }
+      .controls {
+        margin: 12px 0 9px;
+      }
+      .controls button {
+        font-size: 1.15rem;
+      }
+      #call.hot {
+        background: #8cfcc5;
+        box-shadow:
+          0 4px #167960,
+          0 0 18px #75fce6;
+      }
+      #score {
+        color: #ffe3ba;
+        font-size: 0.96rem;
+      }
+      #radio {
+        text-align: center;
+      }
+      #share {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+      }
+      #manual {
+        width: 100%;
+      }
+      @media (max-height: 670px) {
+        main {
+          padding-top: 4px;
+        }
+        h1 {
+          font-size: 1.7rem;
+        }
+        .overlay {
+          padding: 8px;
+        }
+        .overlay p {
+          font-size: 0.77rem;
+        }
+        canvas {
+          height: 54svh;
+        }
+        .controls {
+          margin: 7px 0;
+        }
+        .overlay button {
+          padding: 6px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="../narna-games/" id="back"></a>
+        <div class="langbox"></div>
+      </nav>
+      <h1 id="title"></h1>
+      <div class="hud">
+        <span id="score"></span><button id="pause"></button>
+      </div>
+      <div class="stage">
+        <canvas id="sea" width="360" height="400" aria-label="My Sea"></canvas>
+        <div class="overlay" id="over">
+          <h2 id="cap"></h2>
+          <p id="lead"></p>
+          <p id="rules"></p>
+          <button id="start" class="accent"></button
+          ><button id="share" hidden></button
+          ><textarea readonly id="manual" hidden></textarea>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="left">◀</button><button id="call" class="accent"></button
+        ><button id="right">▶</button>
+      </div>
+      <div id="radio" role="status"></div>
+    </main>
+    <script>
+      const copy = {
+        en: [
+          "Catch that Boat!",
+          "Mr. Yongyut sent one bubble and fled the chat. You’re his otter half. Go get him.",
+          "Swipe to dodge. Collect stars and bubble shields. Tap BOAT! when the ring turns green.",
+          "Launch the otter",
+          "Left",
+          "Right",
+          "BOAT!",
+          "Pause",
+          "Resume",
+          "Play again",
+          "All games",
+          "Spotted",
+          "Too far! Wait for him to pull alongside.",
+          "Wrong lane! Follow his wake.",
+          "HE SAW THAT.",
+          "Five more minutes, he said.",
+          "Rebellion cancelled. Temporarily.",
+          "GREEK GOD, LEGEND.",
+          "Boat escaped the chat",
+          "You caught our husband!",
+          "He finally replied. Three chases for one 🫧.",
+          "The otter half requests a rematch.",
+          "LINE is typing…",
+          "TEMPLE POLICE",
+          "99+ MESSAGES",
+          "FIVE MORE MINUTES",
+          "NOW!",
+          "He slipped away. Watch for his wake!",
+          "Best",
+          "Copy score",
+          "Copied!",
+          "Bubble shield!",
+          "One emoji. Three chases. Worth it.",
+          "Watch his turn!",
+        ],
+        pt: [
+          "Pega esse Boat!",
+          "O senhor Yongyut mandou uma bolha e fugiu do chat. Você é a metade lontra dele. Vai buscar!",
+          "Deslize pra desviar. Pegue estrelas e bolhas de proteção. Toque em BOAT! quando o círculo ficar verde.",
+          "Soltar a lontra",
+          "Esquerda",
+          "Direita",
+          "BOAT!",
+          "Pausar",
+          "Continuar",
+          "Jogar de novo",
+          "Todos os jogos",
+          "Flagras",
+          "Tá longe! Espere ele chegar do seu lado.",
+          "Faixa errada! Siga o rastro dele.",
+          "ELE VISUALIZOU.",
+          "Só mais cinco minutinhos, ele disse.",
+          "Rebelião cancelada. Por enquanto.",
+          "DEUS GREGO, LENDA.",
+          "Boat fugiu do chat",
+          "Pegou o maridão!",
+          "Ele respondeu. Três perseguições pra ganhar um 🫧.",
+          "A metade lontra exige revanche.",
+          "O LINE está digitando…",
+          "FISCAL DO TEMPLO",
+          "99+ MENSAGENS",
+          "SÓ MAIS 5 MINUTOS",
+          "AGORA!",
+          "Ele escapou. Olha o rastro na água!",
+          "Recorde",
+          "Copiar placar",
+          "Copiado!",
+          "Bolha de proteção!",
+          "Três perseguições por um emoji. Valeu a pena.",
+          "Olha a curva do maridão!",
+        ],
+        es: [
+          "¡Atrapa a Boat!",
+          "El señor Yongyut mandó una burbuja y huyó del chat. Eres su media nutria. ¡A por él!",
+          "Desliza para esquivar. Recoge estrellas y burbujas protectoras. Pulsa ¡BOAT! cuando el aro se ponga verde.",
+          "Soltar la nutria",
+          "Izquierda",
+          "Derecha",
+          "¡BOAT!",
+          "Pausa",
+          "Seguir",
+          "Volver a jugar",
+          "Todos los juegos",
+          "Encuentros",
+          "¡Está lejos! Espera a que se acerque.",
+          "¡Otro carril! Sigue su estela.",
+          "LO HA LEÍDO.",
+          "Solo cinco minutos más, dijo.",
+          "Rebelión cancelada. Por ahora.",
+          "DIOS GRIEGO, LEYENDA.",
+          "Boat escapó del chat",
+          "¡Atrapaste a nuestro marido!",
+          "Por fin contestó. Tres persecuciones por un 🫧.",
+          "La media nutria pide revancha.",
+          "LINE está escribiendo…",
+          "POLICÍA DEL TEMPLO",
+          "99+ MENSAJES",
+          "CINCO MINUTOS MÁS",
+          "¡AHORA!",
+          "¡Se escapó! Busca su estela.",
+          "Récord",
+          "Copiar puntos",
+          "¡Copiado!",
+          "¡Burbuja protectora!",
+          "Tres carreras por un emoji. Valió la pena.",
+          "¡Cuidado con la curva!",
+        ],
+        th: [
+          "ตามจับโบ๊ท!",
+          "คุณยงยุทธส่งฟองอากาศมาแล้วหายจากแชท ถึงตานากคู่ใจออกตามหาแล้ว!",
+          "ปัดเพื่อหลบ เก็บดาวและฟองป้องกัน กดโบ๊ทเมื่อวงกลมเป็นสีเขียว",
+          "ปล่อยนากลงทะเล",
+          "ซ้าย",
+          "ขวา",
+          "โบ๊ท!",
+          "พัก",
+          "เล่นต่อ",
+          "เล่นอีกครั้ง",
+          "เกมทั้งหมด",
+          "เจอแล้ว",
+          "ยังไกลอยู่ รอให้เขาลอยมาใกล้ก่อน",
+          "ผิดเลน! ตามรอยคลื่นไป",
+          "อ่านแล้ว!",
+          "เขาบอกว่าขออีกห้านาที",
+          "เลิกกบฏชั่วคราว",
+          "เทพกรีกในตำนาน!",
+          "โบ๊ทหนีออกจากแชทแล้ว",
+          "จับคุณสามีได้แล้ว!",
+          "ในที่สุดก็ตอบ ตามตั้งสามรอบเพื่อ 🫧 เดียว",
+          "นากคู่ใจขอแก้มือ",
+          "LINE กำลังพิมพ์…",
+          "ตำรวจวิหาร",
+          "99+ ข้อความ",
+          "ขออีก 5 นาที",
+          "ตอนนี้เลย!",
+          "หนีไปแล้ว! มองหารอยคลื่นนะ",
+          "สถิติ",
+          "คัดลอกคะแนน",
+          "คัดลอกแล้ว",
+          "ฟองป้องกัน!",
+          "ไล่ตามสามรอบเพื่ออีโมจิเดียว คุ้มแล้ว",
+          "ระวังเขาเลี้ยว!",
+        ],
+      };
+    </script>
+    <script src="../shared/lang.js"></script>
+    <script>
+      const el = (id) => document.getElementById(id),
+        canvas = el("sea"),
+        ctx = canvas.getContext("2d");
+      const T = (n) => copy[window.LANG || "en"][n],
+        lanes = [68, 180, 292],
+        playerY = 315;
+      let mode = "ready",
+        lane = 1,
+        x = 180,
+        hp = 3,
+        catches = 0,
+        time = 0,
+        wave = 0,
+        nextWave = 1,
+        boat = null,
+        nextBoat = 5,
+        hazards = [],
+        shield = 0,
+        cooldown = 0,
+        msg = 21,
+        last = 0,
+        frame = 0;
+      let points = 0,
+        best = 0,
+        bubble = false,
+        loot = [],
+        sparks = [],
+        chain = 0;
+      try {
+        best = Number(localStorage.getItem("otterBest")) || 0;
+      } catch {}
+      function updateScore() {
+        el("score").textContent =
+          "♥".repeat(hp) +
+          "♡".repeat(3 - hp) +
+          "  ⚓ " +
+          catches +
+          "/3  ★ " +
+          points;
+      }
+      function ui() {
+        const ended = mode === "won" || mode === "lost";
+        el("share").hidden = !ended;
+        el("share").textContent = T(29);
+        el("manual").hidden = true;
+        el("pause").hidden = mode !== "play";
+        document.querySelector(".controls").hidden = mode !== "play";
+
+        el("back").textContent = "← " + T(10);
+        el("title").textContent = T(0);
+        updateScore();
+        el("pause").textContent = T(7);
+        el("pause").disabled = mode !== "play";
+        el("call").textContent = T(6);
+        el("left").ariaLabel = T(4);
+        el("right").ariaLabel = T(5);
+        for (const id of ["left", "right", "call"])
+          el(id).disabled = mode !== "play";
+        el("radio").textContent = mode === "play" ? T(msg) : "";
+        el("over").hidden = mode === "play";
+        el("cap").textContent =
+          mode === "won"
+            ? T(19)
+            : mode === "lost"
+              ? T(18)
+              : mode === "paused"
+                ? T(7)
+                : "MY SEA  •  FANCON";
+        el("lead").textContent =
+          mode === "won"
+            ? T(17) + " " + T(20)
+            : mode === "lost"
+              ? T(21)
+              : mode === "paused"
+                ? "⚓"
+                : T(1);
+        el("rules").textContent =
+          mode === "ready" || mode === "paused" ? T(2) : "";
+        if (ended)
+          el("rules").textContent =
+            "★ " + points + "   ·   " + T(28) + " " + best;
+        if (mode === "ready" && best)
+          el("cap").textContent = "★ " + T(28) + " " + best;
+        el("start").textContent =
+          mode === "paused" ? T(8) : mode === "ready" ? T(3) : T(9);
+      }
+      function say(i) {
+        msg = i;
+        el("radio").textContent = T(i);
+      }
+      function play() {
+        if (mode === "play") return;
+        if (mode !== "paused") {
+          points = 0;
+          chain = 0;
+          bubble = false;
+          loot = [];
+          sparks = [];
+          lane = 1;
+          x = 180;
+          hp = 3;
+          catches = 0;
+          time = 0;
+          wave = 0;
+          nextWave = 1;
+          nextBoat = 4;
+          boat = null;
+          hazards = [];
+          shield = 0;
+          cooldown = 0;
+          msg = 22;
+        }
+        mode = "play";
+        last = 0;
+        ui();
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(loop);
+      }
+      function stop(state) {
+        mode = state;
+        if (state !== "paused") {
+          best = Math.max(best, points);
+          try {
+            localStorage.setItem("otterBest", best);
+          } catch {}
+        }
+        cancelAnimationFrame(frame);
+        ui();
+        el("start").focus();
+      }
+      function steer(dir) {
+        if (mode === "play") lane = Math.max(0, Math.min(2, lane + dir));
+      }
+      function shout() {
+        if (mode !== "play" || cooldown > 0) return;
+        cooldown = 0.35;
+        if (!boat || Math.abs(boat.y - playerY) > 52) {
+          say(12);
+          return;
+        }
+        if (Math.abs(x - lanes[boat.lane]) > 49) {
+          say(13);
+          return;
+        }
+        points +=
+          100 + Math.max(0, 50 - Math.round(Math.abs(boat.y - playerY)));
+        burst(x, playerY, "#ffdc64");
+        catches++;
+        boat = null;
+        nextBoat = time + 4;
+        shield = 0.7;
+        msg = 14 + catches;
+        ui();
+        if (catches === 3) stop("won");
+      }
+      function hit() {
+        if (bubble) {
+          bubble = false;
+          shield = 1;
+          burst(x, playerY, "#a1f8ff");
+          return;
+        }
+        chain = 0;
+        burst(x, playerY, "#ff8067");
+        hp--;
+        shield = 1.35;
+        msg = 14;
+        ui();
+        if (!hp) stop("lost");
+      }
+      function tick(dt) {
+        time += dt;
+        for (const p of sparks) {
+          p.x += p.dx * dt;
+          p.y += p.dy * dt;
+          p.dy += 160 * dt;
+          p.life -= dt;
+        }
+        sparks = sparks.filter((p) => p.life > 0);
+        shield = Math.max(0, shield - dt);
+        cooldown = Math.max(0, cooldown - dt);
+        x += (lanes[lane] - x) * (1 - Math.exp(-14 * dt));
+        if (!boat && time >= nextBoat) {
+          const from = Math.floor(Math.random() * 3);
+          const to =
+            catches === 0
+              ? from
+              : (from + 1 + Math.floor(Math.random() * 2)) % 3;
+          boat = { lane: to, from, y: 46 };
+          if (catches) say(33);
+        }
+        if (time >= nextWave) {
+          const possible = [0, 1, 2].filter((i) => !boat || i !== boat.lane);
+          hazards.push({
+            lane: possible[Math.floor(Math.random() * possible.length)],
+            y: 52,
+            type: wave % 3,
+          });
+          if (wave % 2 === 0) {
+            const free = [0, 1, 2].filter((i) => i !== hazards.at(-1).lane);
+            loot.push({
+              lane: free[Math.floor(Math.random() * free.length)],
+              y: 52,
+              guard: wave % 6 === 2,
+            });
+          }
+          wave++;
+          nextWave = time + 1.3 - catches * 0.12;
+        }
+        for (const item of loot) {
+          item.y += dt * (99 + 15 * catches);
+          if (
+            Math.abs(item.y - playerY) < 25 &&
+            Math.abs(lanes[item.lane] - x) < 34
+          ) {
+            if (item.guard && !bubble) {
+              bubble = true;
+              say(31);
+            } else {
+              chain = Math.min(5, chain + 1);
+              points += 10 * chain;
+              updateScore();
+            }
+            burst(x, playerY - 15, item.guard ? "#a9ffff" : "#ffe389");
+            item.y = 500;
+          }
+        }
+        loot = loot.filter((item) => item.y < 430);
+        for (const h of hazards) {
+          h.y += dt * (99 + 15 * catches);
+          if (
+            !shield &&
+            Math.abs(h.y - playerY) < 23 &&
+            Math.abs(lanes[h.lane] - x) < 46
+          ) {
+            h.y = 450;
+            hit();
+            if (mode !== "play") return;
+          }
+        }
+        hazards = hazards.filter((h) => h.y < 425);
+        if (boat) {
+          boat.y +=
+            dt *
+            (Math.abs(boat.y - playerY) < 53
+              ? 49 + 10 * catches
+              : 93 + 10 * catches);
+          if (boat.y > 430) {
+            boat = null;
+            nextBoat = time + 2.4;
+            say(27);
+          }
+        }
+      }
+      function oval(px, py, rx, ry, color) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(px, py, rx, ry, 0, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+      function label(txt, px, py, size, color) {
+        ctx.fillStyle = color;
+        ctx.font = "bold " + size + "px system-ui,sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(txt, px, py, 91);
+      }
+      function burst(px, py, color) {
+        for (let i = 0; i < 16; i++) {
+          const a = (i * Math.PI) / 8;
+          sparks.push({
+            x: px,
+            y: py,
+            dx: Math.cos(a) * 90,
+            dy: Math.sin(a) * 90 - 32,
+            life: 0.55,
+            color,
+          });
+        }
+      }
+      function line(points, color, width = 2) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (const [px, py] of points) ctx.lineTo(px, py);
+        ctx.stroke();
+      }
+      function ring(px, py, r, color, width = 2) {
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+      function otter(px, py, scale = 1) {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.scale(scale, scale);
+        ctx.rotate((lanes[lane] - x) * 0.002);
+        const dark = "#452839",
+          fur = "#ae5e40",
+          cream = "#ffe1a8";
+        oval(0, 15, 28, 9, "#034f7099");
+        oval(0, 5, 17, 20, dark);
+        oval(0, 6, 15, 18, fur);
+        oval(0, 9, 11, 13, cream);
+        for (const s of [-1, 1]) {
+          oval(15 * s, -22, 7, 7, dark);
+          oval(15 * s, -22, 5, 5, "#f69678");
+          oval(16 * s, 7 + Math.sin(time * 10) * s * 4, 5, 7, dark);
+        }
+        oval(0, -11, 22, 19, dark);
+        oval(0, -11, 20, 17, fur);
+        oval(0, -7, 17, 12, cream);
+        for (const s of [-1, 1]) {
+          oval(8 * s, -12, 3, 3.7, dark);
+          oval(8 * s - 1, -13, 1, 1, "white");
+          oval(13 * s, -6, 3, 1.7, "#f48f75");
+          line(
+            [
+              [13 * s, -4],
+              [23 * s, -6],
+            ],
+            dark,
+            1,
+          );
+          line(
+            [
+              [13 * s, -2],
+              [22 * s, 0],
+            ],
+            dark,
+            1,
+          );
+        }
+        oval(0, -8, 4, 2.7, dark);
+        line(
+          [
+            [-4, -4],
+            [0, -2],
+            [4, -4],
+          ],
+          dark,
+          1.4,
+        );
+        oval(0, 16, 26, 9, "#ff735e");
+        oval(0, 14, 25, 7, "#ffb955");
+        for (const s of [-1, 1]) {
+          oval(17 * s, 14, 5, 6, "#fff4d8");
+          oval(s * 12, 9, 5, 5, fur);
+        }
+        ctx.restore();
+      }
+      function captain(px, py) {
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(0.08 * Math.sin(time * 4));
+        oval(0, 17, 29, 8, "#cbfff4");
+        oval(0, 10, 25, 12, "#fe883a");
+        oval(0, 6, 26, 10, "#ffd467");
+        oval(0, -1, 13, 12, "#fff4d4");
+        oval(0, -13, 15, 15, "#382236");
+        oval(0, -11, 13, 12, "#ffbf91");
+        oval(-5, -24, 12, 6, "#362338");
+        oval(8, -23, 8, 6, "#362338");
+        line(
+          [
+            [-13, -14],
+            [13, -14],
+          ],
+          "#271d35",
+          3,
+        );
+        for (const s of [-1, 1]) {
+          oval(s * 7, -12, 6, 5, "#191f37");
+          line(
+            [
+              [s * 7 - 2, -13],
+              [s * 7, -15],
+            ],
+            "#89ceee",
+            1,
+          );
+        }
+        line(
+          [
+            [-3, -5],
+            [1, -4],
+            [4, -6],
+          ],
+          "#6c3440",
+          1.4,
+        );
+        label("BOAT", 0, 14, 9, "#592944");
+        ctx.restore();
+      }
+      function draw() {
+        const width = canvas.clientWidth,
+          height = canvas.clientHeight,
+          dpr = Math.min(devicePixelRatio || 1, 2);
+        if (
+          canvas.width !== Math.round(width * dpr) ||
+          canvas.height !== Math.round(height * dpr)
+        ) {
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+        }
+        ctx.setTransform(canvas.width / 360, 0, 0, canvas.height / 400, 0, 0);
+        const sea = ctx.createLinearGradient(0, 0, 0, 400);
+        sea.addColorStop(0, ["#805cbc", "#bf4b84", "#352b8e"][catches % 3]);
+        sea.addColorStop(0.16, "#ffb48d");
+        sea.addColorStop(0.18, "#54ced0");
+        sea.addColorStop(1, "#06517d");
+        ctx.fillStyle = sea;
+        ctx.fillRect(0, 0, 360, 400);
+        oval(180, 47, 25, 25, "#fff3ae");
+        for (const s of [-1, 1]) {
+          oval(180 + s * 145, 65, 65, 22, "#315577");
+          oval(180 + s * 94, 71, 46, 14, "#26728a");
+          oval(180 + s * 125, 32, 28, 3, "#ffd1b0");
+          oval(180 + s * 109, 29, 12, 5, "#ffd1b0");
+        }
+        for (let i = 0; i < 62; i++) {
+          const py = 78 + ((i * 67 + time * 54) % 337),
+            px = (i * 89) % 360;
+          line(
+            [
+              [px, py],
+              [px + 6, py + 1],
+              [px + 14, py - 1],
+            ],
+            "#c2fffa55",
+            1.4,
+          );
+        }
+        for (let i = 0; i < 8; i++)
+          oval(
+            180 + Math.sin(time * 3 + i) * 6,
+            74 + i * 5,
+            30 - i * 3,
+            1.2,
+            "#ffe7a8a0",
+          );
+        if (mode === "ready") {
+          otter(135, 107, 1.8);
+          captain(233, 102);
+          return;
+        }
+        ctx.setLineDash([3, 13]);
+        for (const px of [124, 236])
+          line(
+            [
+              [px, 86],
+              [px, 400],
+            ],
+            "#e7faff50",
+            1,
+          );
+        ctx.setLineDash([]);
+        for (const item of loot) {
+          const px = lanes[item.lane];
+          if (item.guard) {
+            oval(px, item.y, 15, 15, "#76e3ff9c");
+            ring(px, item.y, 15, "#dcffff");
+            oval(px - 6, item.y - 6, 3, 2, "white");
+          } else {
+            label("★", px, item.y + 10, 28, "#82492f");
+            label("★", px, item.y + 8, 28, "#ffed73");
+          }
+        }
+        for (const h of hazards) {
+          const px = lanes[h.lane];
+          ctx.fillStyle = ["#a32153", "#5b398a", "#a24134"][h.type];
+          ctx.beginPath();
+          ctx.roundRect(px - 49, h.y - 14, 98, 28, 9);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(px - 34, h.y + 12);
+          ctx.lineTo(px - 34, h.y + 20);
+          ctx.lineTo(px - 24, h.y + 12);
+          ctx.fill();
+          label(T(23 + h.type), px, h.y + 4, 10, "white");
+        }
+        const near = boat && Math.abs(boat.y - playerY) <= 52;
+        const aligned = near && Math.abs(x - lanes[boat.lane]) <= 49;
+        el("call").classList.toggle("hot", !!aligned);
+        if (boat) {
+          const slide = Math.min(1, Math.max(0, (boat.y - 104) / 75));
+          const px =
+            lanes[boat.from] + (lanes[boat.lane] - lanes[boat.from]) * slide;
+          if (boat.y < 180 && boat.from !== boat.lane)
+            label(
+              boat.from < boat.lane ? "➜" : "←",
+              px,
+              boat.y + 42,
+              22,
+              "#fff8bd",
+            );
+          if (near) {
+            ring(px, playerY, 40, aligned ? "#97ffac" : "#ffca78", 4);
+            label(aligned ? T(26) : "↔", px, playerY + 59, 16, "#fffacc");
+          }
+          captain(px, aligned ? Math.min(boat.y, playerY - 45) : boat.y);
+        }
+        if (bubble) ring(x, playerY, 34, "#b8ffff", 3);
+        if (!shield || Math.floor(time * 12) % 2 === 0) otter(x, playerY);
+        for (const p of sparks) oval(p.x, p.y, p.life * 6, p.life * 6, p.color);
+      }
+      function loop(now) {
+        if (mode !== "play") return;
+        tick(last ? Math.min(0.05, (now - last) / 1000) : 0);
+        last = now;
+        draw();
+        if (mode === "play") frame = requestAnimationFrame(loop);
+      }
+      el("start").onclick = play;
+      el("pause").onclick = () => stop("paused");
+      el("left").onclick = () => steer(-1);
+      el("right").onclick = () => steer(1);
+      el("call").onclick = shout;
+      document.addEventListener("keydown", (e) => {
+        if (mode !== "play" || e.target.closest(".langbox")) return;
+        if (["ArrowLeft", "ArrowRight", " ", "Escape"].includes(e.key)) {
+          e.preventDefault();
+          if (e.repeat) return;
+          if (e.key === " ") shout();
+          else if (e.key === "Escape") stop("paused");
+          else steer(e.key === "ArrowLeft" ? -1 : 1);
+        }
+      });
+      let touchX = null;
+      canvas.onpointerdown = (e) => {
+        touchX = e.clientX;
+        canvas.setPointerCapture(e.pointerId);
+      };
+      canvas.onpointerup = (e) => {
+        if (mode === "play" && touchX !== null) {
+          const dx = e.clientX - touchX;
+          if (Math.abs(dx) > 18) steer(Math.sign(dx));
+          else shout();
+        }
+        touchX = null;
+      };
+      canvas.onpointercancel = () => {
+        touchX = null;
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && mode === "play") stop("paused");
+      });
+      window.onLang = () => {
+        ui();
+        draw();
+      };
+      window.addEventListener("resize", draw);
+    </script>
+  </body>
+</html>
