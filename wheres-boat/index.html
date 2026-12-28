@@ -1,323 +1,81 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Where’s Boat? · My Sea</title><meta name="theme-color" content="#063c50">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c1431"><title>Catch that Boat! · My Sea</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#153e4b;background:#063c50;font:1rem/1.5 system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 85% 4%,#087883,transparent 52%),repeating-radial-gradient(ellipse at -40% 80%,transparent 0 25px,#ffffff09 26px 27px,transparent 28px 50px)}main{max-width:36rem;margin:auto;padding:1.3rem 1rem 3rem}header{color:#f7f3df;margin:1.3rem 0}.brand{font-weight:800;letter-spacing:.16em;font-size:.78rem;color:#a9e8db}h1{font:700 clamp(3rem,11vw,4.7rem)/1.05 Georgia,serif;letter-spacing:-.055em;margin:.25rem 0}section{border-radius:22px;background:#fff9e9;padding:clamp(1.1rem,5vw,2rem);box-shadow:0 7px 0 #032d3b}.step{font-weight:750;color:#316b70;font-size:.85rem}h2{font:700 2rem/1.12 Georgia,serif;margin:.65rem 0}p{margin:.75rem 0 1rem}button{font:inherit;cursor:pointer;border:2px solid #8eb8b0;border-radius:12px;color:inherit;background:white;padding:.8rem;font-weight:650}button:focus-visible,a:focus-visible{outline:3px solid #e58237;outline-offset:2px}button:disabled{cursor:default}#board{display:grid;gap:.55rem}.tiles{grid-template-columns:repeat(3,1fr)}.tiles button{font-size:2rem;min-height:4rem;background:#d8ede3}.tiles button.open{background:#fff;border-color:#d18a43}.tiles button.paired{background:#c2e5cd;border-color:#558b77}.choices button{text-align:left}.action{background:#154d5c;color:white;border-color:#154d5c;width:100%}#speech:not(:empty){border-left:4px solid #e38550;background:#fff1d6;padding:.8rem 1rem;margin:1rem 0;white-space:pre-line}#notice{color:#365f60}footer{text-align:center;margin:1.5rem}footer a{color:white}button[hidden]{display:none}.langbox .langpick{justify-content:flex-end}#report{width:100%;height:7rem;font:inherit}
-</style></head><body><main><div class="langbox"></div><header><div class="brand">MY SEA 🌊 FANCON</div><h1 data-i18n="title"></h1></header><section><div class="step" id="step"></div><h2 id="heading" tabindex="-1"></h2><p id="intro"></p><div id="board"></div><div id="speech" aria-live="polite"></div><p id="notice" role="status"></p><textarea id="report" aria-label="My Sea" readonly hidden></textarea><button id="action" class="action" hidden></button></section><footer><a href="../narna-games/" data-i18n="back"></a></footer></main>
-<script>window.I18N={
-  "en": {
-    "title": "Where’s Boat?",
-    "back": "All games",
-    "acts": [
-      "The otter half",
-      "The rebellion",
-      "Emoji forensics",
-      "Your sea report"
-    ],
-    "lines": [
-      "“He floats my boat.” Someone left three pairs of clues at the dock. Flip two shells at a time to find the matching pairs.",
-      "Boat is online. The Narnas have exactly one message to explain the chaos. What do you send?",
-      "Mr. Yongyut has replied. With three emojis. Tap a meaning for each one to write your wildly unofficial translation."
-    ],
-    "pair": "Pairs",
-    "tries": "Tries",
-    "shell": "Shell",
-    "match": "A match!",
-    "miss": "Two strangers at sea. Try another shell.",
-    "next": "Follow the trail →",
-    "caught": "Found his otter half. Pun absolutely intended.",
-    "options": [
-      "🏛️ Welcome to the temple, your divinity.",
-      "🫡 Calling off my rebellion before I get kicked out.",
-      "🦦 Your emotional support otter is here."
-    ],
-    "responses": [
-      "The sea creatures bow. One crab asks if the temple validates parking.",
-      "The captain has seen your message. Someone in LINE has already started a second rebellion.",
-      "“My otter half?” Somewhere, a Greek god just snorted."
-    ],
-    "meanings": [
-      [
-        "🫧 I’m alive",
-        "🫧 I plead the fifth"
-      ],
-      [
-        "👀 I read everything",
-        "👀 Send gossip"
-      ],
-      [
-        "🦦 Save me a seat",
-        "🦦 Send my otter half"
-      ]
-    ],
-    "verdict": [
-      "Temple keeper",
-      "Retired rebel (for now)",
-      "Emotional support otter"
-    ],
-    "again": "Play again",
-    "copy": "Copy my report",
-    "copied": "Copied!",
-    "manual": "Select and copy your report below.",
-    "found": "Found Boat lurking in My Sea.",
-    "move": "Next pair",
-    "assemble": "Decode the reply →",
-    "emoji": "Emoji"
-  },
-  "pt": {
-    "title": "Cadê o Boat?",
-    "back": "Todos os jogos",
-    "acts": [
-      "A metade lontra",
-      "A rebelião",
-      "Perícia de emojis",
-      "Seu relatório do mar"
-    ],
-    "lines": [
-      "“He floats my boat.” Deixaram três pares de pistas no cais. Vire duas conchas por vez e encontre os pares.",
-      "O Boat tá online. As Narnas têm direito a UMA mensagem pra explicar o caos. O que você manda?",
-      "O senhor Yongyut respondeu. Com três emojis. Escolha um sentido pra cada um e faça sua interpretação nada oficial."
-    ],
-    "pair": "Pares",
-    "tries": "Tentativas",
-    "shell": "Concha",
-    "match": "Deu par!",
-    "miss": "Esses dois nem se conhecem. Tente outra concha.",
-    "next": "Seguir a pista →",
-    "caught": "Achamos a otter half dele. Sim, o trocadilho foi de propósito.",
-    "options": [
-      "🏛️ Bem-vindo ao templo, vossa divindade.",
-      "🫡 Encerrando minha rebelião antes que me expulsem.",
-      "🦦 Sua lontra de apoio emocional chegou."
-    ],
-    "responses": [
-      "As criaturas do mar se curvam. Um caranguejo pergunta se o templo paga o estacionamento.",
-      "O capitão visualizou. No LINE já começaram outra rebelião.",
-      "“Minha otter half?” Em algum lugar, um deus grego riu pelo nariz."
-    ],
-    "meanings": [
-      [
-        "🫧 Tô vivo",
-        "🫧 Só falo com meu advogado"
-      ],
-      [
-        "👀 Eu li tudo",
-        "👀 Manda a fofoca"
-      ],
-      [
-        "🦦 Guarda meu lugar",
-        "🦦 Chama minha metade lontra"
-      ]
-    ],
-    "verdict": [
-      "Guardiã do templo",
-      "Rebelde aposentada (por enquanto)",
-      "Lontra de apoio emocional"
-    ],
-    "again": "Jogar de novo",
-    "copy": "Copiar meu relatório",
-    "copied": "Copiado!",
-    "manual": "Selecione e copie o relatório abaixo.",
-    "found": "Achei o Boat espiando o My Sea.",
-    "move": "Próximo par",
-    "assemble": "Decifrar a resposta →",
-    "emoji": "Emoji"
-  },
-  "es": {
-    "title": "¿Dónde está Boat?",
-    "back": "Todos los juegos",
-    "acts": [
-      "Su media nutria",
-      "La rebelión",
-      "Descifrando emojis",
-      "Tu informe del mar"
-    ],
-    "lines": [
-      "“He floats my boat.” Alguien dejó tres pares de pistas en el muelle. Voltea dos conchas por turno para encontrar las parejas.",
-      "Boat está en línea. Las Narnas tienen UN mensaje para explicar el caos. ¿Qué le mandas?",
-      "El señor Yongyut ha respondido con tres emojis. Elige un significado para cada uno e inventa tu traducción extraoficial."
-    ],
-    "pair": "Pares",
-    "tries": "Intentos",
-    "shell": "Concha",
-    "match": "¡Una pareja!",
-    "miss": "Estos dos ni se conocen. Prueba otra concha.",
-    "next": "Seguir la pista →",
-    "caught": "Encontramos a su otter half. Sí, el juego de palabras era intencional.",
-    "options": [
-      "🏛️ Bienvenido al templo, su divinidad.",
-      "🫡 Cancelo mi rebelión antes de que me echen.",
-      "🦦 Llegó tu nutria de apoyo emocional."
-    ],
-    "responses": [
-      "Las criaturas se inclinan. Un cangrejo pregunta si el templo paga el estacionamiento.",
-      "El capitán lo ha leído. En LINE ya organizaron otra rebelión.",
-      "«¿Mi media nutria?» En algún lugar, un dios griego soltó una risita."
-    ],
-    "meanings": [
-      [
-        "🫧 Sigo vivo",
-        "🫧 Sin comentarios"
-      ],
-      [
-        "👀 Lo leí todo",
-        "👀 Cuenta el chisme"
-      ],
-      [
-        "🦦 Guárdame sitio",
-        "🦦 Llama a mi media nutria"
-      ]
-    ],
-    "verdict": [
-      "Guardiana del templo",
-      "Rebelde retirada (por ahora)",
-      "Nutria de apoyo emocional"
-    ],
-    "again": "Volver a jugar",
-    "copy": "Copiar mi informe",
-    "copied": "¡Copiado!",
-    "manual": "Selecciona y copia el informe de abajo.",
-    "found": "Encontré a Boat leyendo My Sea a escondidas.",
-    "move": "Siguiente par",
-    "assemble": "Descifrar la respuesta →",
-    "emoji": "Emoji"
-  },
-  "th": {
-    "title": "โบ๊ทหายไปไหน?",
-    "back": "เกมทั้งหมด",
-    "acts": [
-      "นากคู่ใจ",
-      "กบฏกลางทะเล",
-      "ถอดรหัสอีโมจิ",
-      "รายงานจากทะเล"
-    ],
-    "lines": [
-      "“He floats my boat.” มีเบาะแสสามคู่ที่ท่าเรือ เปิดเปลือกหอยครั้งละสองใบเพื่อจับคู่ให้ครบ",
-      "โบ๊ทออนไลน์แล้ว! เหล่า Narna ส่งข้อความแก้ตัวได้แค่ครั้งเดียว จะพิมพ์ว่าอะไรดี?",
-      "คุณยงยุทธตอบแล้ว ด้วยอีโมจิสามตัว! เลือกความหมายให้แต่ละตัว แล้วแปลตามใจได้เลย"
-    ],
-    "pair": "คู่",
-    "tries": "จำนวนครั้ง",
-    "shell": "เปลือกหอย",
-    "match": "เจอคู่แล้ว!",
-    "miss": "สองตัวนี้ยังไม่รู้จักกันเลย ลองเปิดใหม่",
-    "next": "ตามรอยต่อ →",
-    "caught": "เจอ otter half ของเขาแล้ว ตั้งใจเล่นมุกจริง ๆ นะ",
-    "options": [
-      "🏛️ ยินดีต้อนรับสู่วิหารค่ะ ท่านเทพ",
-      "🫡 ขอยุติการกบฏก่อนโดนไล่ออกจากกลุ่ม",
-      "🦦 นากคู่ใจมารายงานตัวแล้วค่ะ"
-    ],
-    "responses": [
-      "สัตว์ทะเลก้มคำนับ ปูตัวหนึ่งถามว่าวิหารออกค่าจอดรถให้ไหม",
-      "กัปตันอ่านแล้ว ทาง LINE เริ่มกบฏรอบใหม่แล้วด้วย",
-      "“นากคู่ใจของผมเหรอ?” เทพกรีกที่ไหนสักแห่งหลุดขำ"
-    ],
-    "meanings": [
-      [
-        "🫧 ยังอยู่ครับ",
-        "🫧 ขอไม่ให้การ"
-      ],
-      [
-        "👀 อ่านหมดแล้ว",
-        "👀 ขอฟังเรื่องเมาท์หน่อย"
-      ],
-      [
-        "🦦 จองที่ให้ด้วย",
-        "🦦 เรียกนากคู่ใจมาที"
-      ]
-    ],
-    "verdict": [
-      "ผู้ดูแลวิหาร",
-      "อดีตกบฏ (ชั่วคราว)",
-      "นากคู่ใจ"
-    ],
-    "again": "เล่นอีกครั้ง",
-    "copy": "คัดลอกรายงาน",
-    "copied": "คัดลอกแล้ว!",
-    "manual": "เลือกข้อความรายงานด้านล่างแล้วคัดลอก",
-    "found": "เจอโบ๊ทแอบอ่าน My Sea อยู่!",
-    "move": "เปิดคู่ถัดไป",
-    "assemble": "ถอดรหัสคำตอบ →",
-    "emoji": "อีโมจิ"
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#272351,#0a1025 65%);color:#f6f4e9;font:600 1rem/1.4 system-ui,sans-serif;min-height:100svh}main{width:min(100%,480px);margin:auto;padding:8px 12px 14px}nav,.hud,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px}a{color:#a8ebe4;font-size:.8rem}nav .langpick{margin:0}h1{font:bold italic clamp(2.2rem,8vw,3.6rem)/1 Georgia,serif;letter-spacing:-.055em;margin:8px 0;color:#fff4cb}.stage{position:relative;overflow:hidden;border:2px solid #598b9e;border-radius:20px;background:#11364a}canvas{width:100%;height:clamp(260px,53svh,480px);display:block;touch-action:none}.hud{padding:6px 4px;color:#a6f8e0;font:700 .85rem/1.4 monospace}.hud button{padding:5px 10px;font-size:.8rem}.overlay{position:absolute;inset:0;background:linear-gradient(#111738e8,#122e49f7);display:grid;align-content:center;justify-items:center;padding:16px;text-align:center;overflow:auto}.overlay h2{font:italic bold 1.6rem Georgia,serif;color:#ffdf89;margin:0}.overlay p{max-width:35ch;margin:8px 0;font-size:.93rem}.overlay button{margin-top:10px}button{cursor:pointer;background:#20334e;color:#fff2cd;border:1px solid #6e8b9a;border-radius:12px;padding:10px 16px;font:inherit;touch-action:manipulation}.accent{background:#ffce70;color:#2d2032;border-color:#ffe6a3}.controls{margin-top:8px}.controls button{flex:1;min-height:46px}.controls .accent{flex:1.6}.controls button:disabled{opacity:.48}button:focus-visible,a:focus-visible{outline:3px solid #ff8caf}#radio{min-height:1.6rem;margin:5px 2px;color:#ffe0a1;font-size:.9rem}[hidden]{display:none!important}
+</style></head><body><main><nav><a href="../narna-games/" id="back"></a><div class="langbox"></div></nav><h1 id="title"></h1><div class="hud"><span id="score"></span><button id="pause"></button></div><div class="stage"><canvas id="sea" width="360" height="400" aria-label="My Sea"></canvas><div class="overlay" id="over"><h2 id="cap"></h2><p id="lead"></p><p id="rules"></p><button id="start" class="accent"></button></div></div><div class="controls"><button id="left">◀</button><button id="call" class="accent"></button><button id="right">▶</button></div><div id="radio" role="status"></div></main>
+<script>const copy={"en":["Catch that Boat!","Mr. Yongyut sent one bubble and fled the chat. You’re his otter half. Go get him.","Steer left or right. Dodge the chat bubbles. When Boat pulls alongside, line up and shout! Catch him three times before you run out of hearts.","Launch the otter","Left","Right","BOAT!","Pause","Resume","Play again","All games","Spotted","Too far! Wait for him to pull alongside.","Wrong lane! Follow his wake.","HE SAW THAT.","Five more minutes, he said.","Rebellion cancelled. Temporarily.","GREEK GOD, LEGEND.","Boat escaped the chat","You caught our husband!","He finally replied. Three chases for one 🫧.","The otter half requests a rematch.","LINE is typing…","TEMPLE POLICE","99+ MESSAGES","FIVE MORE MINUTES","NOW!","He slipped away. Watch for his wake!"],"pt":["Pega esse Boat!","O senhor Yongyut mandou uma bolha e fugiu do chat. Você é a metade lontra dele. Vai buscar!","Vá para os lados e desvie das mensagens. Quando o Boat emparelhar, entre na faixa dele e grite! Pegue o maridão três vezes antes que os corações acabem.","Soltar a lontra","Esquerda","Direita","BOAT!","Pausar","Continuar","Jogar de novo","Todos os jogos","Flagras","Tá longe! Espere ele chegar do seu lado.","Faixa errada! Siga o rastro dele.","ELE VISUALIZOU.","Só mais cinco minutinhos, ele disse.","Rebelião cancelada. Por enquanto.","DEUS GREGO, LENDA.","Boat fugiu do chat","Pegou o maridão!","Ele respondeu. Três perseguições pra ganhar um 🫧.","A metade lontra exige revanche.","O LINE está digitando…","FISCAL DO TEMPLO","99+ MENSAGENS","SÓ MAIS 5 MINUTOS","AGORA!","Ele escapou. Olha o rastro na água!"],"es":["¡Atrapa a Boat!","El señor Yongyut mandó una burbuja y huyó del chat. Eres su media nutria. ¡A por él!","Muévete a los lados y esquiva los mensajes. Cuando Boat esté a tu altura, ponte en su carril y grita. ¡Atrápalo tres veces antes de perder los corazones!","Soltar la nutria","Izquierda","Derecha","¡BOAT!","Pausa","Seguir","Volver a jugar","Todos los juegos","Encuentros","¡Está lejos! Espera a que se acerque.","¡Otro carril! Sigue su estela.","LO HA LEÍDO.","Solo cinco minutos más, dijo.","Rebelión cancelada. Por ahora.","DIOS GRIEGO, LEYENDA.","Boat escapó del chat","¡Atrapaste a nuestro marido!","Por fin contestó. Tres persecuciones por un 🫧.","La media nutria pide revancha.","LINE está escribiendo…","POLICÍA DEL TEMPLO","99+ MENSAJES","CINCO MINUTOS MÁS","¡AHORA!","¡Se escapó! Busca su estela."],"th":["ตามจับโบ๊ท!","คุณยงยุทธส่งฟองอากาศมาแล้วหายจากแชท ถึงตานากคู่ใจออกตามหาแล้ว!","ขยับซ้ายขวาหลบข้อความ พอโบ๊ทลอยมาใกล้ ให้เข้าเลนเดียวกันแล้วกดเรียก จับให้ได้สามครั้งก่อนหัวใจหมด","ปล่อยนากลงทะเล","ซ้าย","ขวา","โบ๊ท!","พัก","เล่นต่อ","เล่นอีกครั้ง","เกมทั้งหมด","เจอแล้ว","ยังไกลอยู่ รอให้เขาลอยมาใกล้ก่อน","ผิดเลน! ตามรอยคลื่นไป","อ่านแล้ว!","เขาบอกว่าขออีกห้านาที","เลิกกบฏชั่วคราว","เทพกรีกในตำนาน!","โบ๊ทหนีออกจากแชทแล้ว","จับคุณสามีได้แล้ว!","ในที่สุดก็ตอบ ตามตั้งสามรอบเพื่อ 🫧 เดียว","นากคู่ใจขอแก้มือ","LINE กำลังพิมพ์…","ตำรวจวิหาร","99+ ข้อความ","ขออีก 5 นาที","ตอนนี้เลย!","หนีไปแล้ว! มองหารอยคลื่นนะ"]};</script><script src="../shared/lang.js"></script><script>
+const el=id=>document.getElementById(id), canvas=el('sea'), ctx=canvas.getContext('2d');
+const T=n=>copy[window.LANG||'en'][n], lanes=[68,180,292], playerY=315;
+let mode='ready', lane=1, x=180, hp=3, catches=0, time=0, wave=0, nextWave=1, boat=null, nextBoat=5, hazards=[], shield=0, cooldown=0, msg=21, last=0, frame=0;
+function ui(){
+  el('back').textContent='← '+T(10);el('title').textContent=T(0);
+  el('score').textContent='♥'.repeat(hp)+'♡'.repeat(3-hp)+'　·　'+T(11)+' '+catches+'/3';
+  el('pause').textContent=T(7);el('pause').disabled=mode!=='play';
+  el('call').textContent=T(6);el('left').ariaLabel=T(4);el('right').ariaLabel=T(5);
+  for(const id of ['left','right','call'])el(id).disabled=mode!=='play';
+  el('radio').textContent=mode==='play'?T(msg):'';
+  el('over').hidden=mode==='play';el('cap').textContent=mode==='won'?T(19):mode==='lost'?T(18):mode==='paused'?T(7):'🌊 MY SEA';
+  el('lead').textContent=mode==='won'?T(20):mode==='lost'?T(21):mode==='paused'?'⚓':T(1);
+  el('rules').textContent=mode==='ready'||mode==='paused'?T(2):'';
+  el('start').textContent=mode==='paused'?T(8):mode==='ready'?T(3):T(9);
+}
+function say(i){msg=i;el('radio').textContent=T(i)}
+function play(){
+  if(mode!=='paused'){lane=1;x=180;hp=3;catches=0;time=0;wave=0;nextWave=1;nextBoat=4;boat=null;hazards=[];shield=0;cooldown=0;msg=22}
+  mode='play';last=0;ui();cancelAnimationFrame(frame);frame=requestAnimationFrame(loop);
+}
+function stop(state){mode=state;cancelAnimationFrame(frame);ui();el('start').focus()}
+function steer(dir){if(mode==='play')lane=Math.max(0,Math.min(2,lane+dir))}
+function shout(){
+  if(mode!=='play'||cooldown>0)return;cooldown=.35;
+  if(!boat||Math.abs(boat.y-playerY)>52){say(12);return}
+  if(Math.abs(x-lanes[boat.lane])>49){say(13);return}
+  catches++;boat=null;nextBoat=time+4;shield=.7;msg=14+catches;ui();if(catches===3)stop('won');
+}
+function hit(){hp--;shield=1.35;msg=14;ui();if(!hp)stop('lost')}
+function tick(dt){
+  time+=dt;shield=Math.max(0,shield-dt);cooldown=Math.max(0,cooldown-dt);
+  x+=(lanes[lane]-x)*(1-Math.exp(-14*dt));
+  if(!boat&&time>=nextBoat){boat={lane:Math.floor(Math.random()*3),y:-35};hazards=hazards.filter(h=>h.lane!==boat.lane)}
+  if(time>=nextWave){
+    const possible=[0,1,2].filter(i=>!boat||i!==boat.lane);
+    hazards.push({lane:possible[Math.floor(Math.random()*possible.length)],y:-18,type:wave%3});
+    wave++;nextWave=time+1.3-catches*.12;
   }
-};</script><script src="../shared/lang.js"></script>
-<script>
-const $ = id => document.getElementById(id);
-const icons = ['🦦','⛵','🕶️'];
-let scene, deck, opened, matched, attempts, reply, translation;
-function reset() {
-  scene=0; deck=[0,0,1,1,2,2]; opened=[]; matched=new Set(); attempts=0; reply=null; translation=[];
-  for(let i=deck.length-1;i>0;i--) {
-    const j=Math.floor(Math.random()*(i+1));
-    [deck[i],deck[j]]=[deck[j],deck[i]];
+  for(const h of hazards){h.y+=dt*(99+15*catches);if(!shield&&Math.abs(h.y-playerY)<23&&Math.abs(lanes[h.lane]-x)<46){h.y=450;hit();if(mode!=='play')return}}
+  hazards=hazards.filter(h=>h.y<425);
+  if(boat){boat.y+=dt*(Math.abs(boat.y-playerY)<53?39:97);if(boat.y>430){boat=null;nextBoat=time+2.4;say(27)}}
+}
+function oval(px,py,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(px,py,rx,ry,0,0,2*Math.PI);ctx.fill()}
+function label(txt,px,py,size,color){ctx.fillStyle=color;ctx.font='bold '+size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(txt,px,py,101)}
+function otter(px,py){
+  oval(px,py+12,26,10,'#61e2c7');oval(px,py+5,14,18,'#a76645');
+  for(const dx of [-11,11])oval(px+dx,py-14,5,6,'#b47a52');
+  oval(px,py-7,16,14,'#bd845c');oval(px,py-3,10,7,'#ffddb0');
+  for(const dx of [-6,6])oval(px+dx,py-9,1.8,2,'#271b30');
+  oval(px,py-5,2.8,2,'#322036');oval(px-16,py+5,5,4,'#e4af79');oval(px+16,py+5,5,4,'#e4af79');
+}
+function draw(){
+  const w=canvas.clientWidth||360,h=canvas.clientHeight||400,dpr=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+  ctx.setTransform(canvas.width/360,0,0,canvas.height/400,0,0);
+  const sea=ctx.createLinearGradient(0,0,0,400);sea.addColorStop(0,'#182546');sea.addColorStop(1,'#116461');ctx.fillStyle=sea;ctx.fillRect(0,0,360,400);
+  for(let i=0;i<33;i++){const px=(i*83)%360,py=(i*53+time*47)%408;ctx.strokeStyle='#71dcca55';ctx.beginPath();ctx.moveTo(px,py);ctx.quadraticCurveTo(px+6,py+3,px+13,py);ctx.stroke()}
+  ctx.setLineDash([4,14]);ctx.strokeStyle='#b5ece03b';
+  for(const px of [124,236]){ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,400);ctx.stroke()}ctx.setLineDash([]);
+  for(const h of hazards){const px=lanes[h.lane];ctx.fillStyle=['#b94667','#8150a1','#994c40'][h.type];ctx.beginPath();ctx.roundRect(px-49,h.y-13,98,27,7);ctx.fill();label(T(23+h.type),px,h.y+4,10,'white')}
+  if(boat){
+    const px=lanes[boat.lane],py=boat.y;oval(px,py+12,25,10,'#86ddd1');oval(px,py+6,22,10,'#ffb854');oval(px,py-6,11,12,'#f1c19b');oval(px,py-15,12,6,'#30213c');
+    ctx.fillStyle='#2c2944';ctx.fillRect(px-10,py-9,20,4);label('BOAT',px,py+10,8,'#342742');
+    if(Math.abs(py-playerY)<53)label(T(26),px,py-26,13,'#ffe078');
   }
+  if(!shield||Math.floor(time*12)%2===0)otter(x,playerY);
 }
-function changeScene(n) { scene=n; render(); $('heading').focus(); }
-function choice(text, click) {
-  const button=document.createElement('button');
-  button.textContent=text; button.onclick=click; $('board').append(button);
-  return button;
-}
-function action(label, click) {
-  $('action').hidden=false; $('action').textContent=label; $('action').onclick=click;
-}
-function report(d) {
-  return [d.found, d.verdict[reply], translation.map((v,i)=>d.meanings[i][v]).join(' · '),d.tries+' '+attempts].join('\n');
-}
-function showMemory(d) {
-  $('board').className='tiles';
-  deck.forEach((value,i)=>{
-    const paired=matched.has(value), visible=paired || opened.includes(i);
-    const button=choice(visible?icons[value]:'🐚',()=>{
-      opened.push(i);
-      if(opened.length===2) {
-        attempts++;
-        if(deck[opened[0]]===deck[opened[1]]) matched.add(value);
-      }
-      render();
-      const target=$('action').hidden?$('board').querySelector('button:enabled'):$('action');
-      target?.focus();
-    });
-    button.disabled=paired || visible || opened.length===2;
-    button.className=paired?'paired':visible?'open':'';
-    button.setAttribute('aria-label',d.shell+' '+(i+1)+(visible?' '+icons[value]:''));
-  });
-  $('step').textContent+=' · '+d.pair+' '+matched.size+'/3';
-  if(matched.size===3) { $('speech').textContent=d.caught; action(d.next,()=>changeScene(1)); }
-  else if(opened.length===2) {
-    $('notice').textContent=deck[opened[0]]===deck[opened[1]]?d.match:d.miss;
-    action(d.move,()=>{opened=[];render();$('board').querySelector('button:enabled').focus();});
-  }
-}
-function render() {
-  const d=window.I18N[window.LANG];
-  $('board').replaceChildren(); $('board').className='choices';
-  $('heading').textContent=d.acts[scene]; $('intro').textContent=d.lines[scene]||'';
-  $('step').textContent=scene<3?(scene+1)+' / 3':'⚓ MY SEA';
-  $('notice').textContent=''; $('speech').textContent=''; $('action').hidden=true; $('report').hidden=true;
-  if(scene===0) return showMemory(d);
-  if(scene===1) {
-    d.options.forEach((text,i)=>{const b=choice(text,()=>{reply=i;render();$('action').focus();});b.disabled=reply!==null;});
-    if(reply!==null) { $('speech').textContent=d.responses[reply]; action(d.assemble,()=>changeScene(2)); }
-  } else if(scene===2) {
-    const i=translation.length;
-    $('step').textContent+=' · '+d.emoji+' '+(i+1)+'/3';
-    $('speech').textContent=translation.map((v,j)=>d.meanings[j][v]).join(' · ');
-    d.meanings[i].forEach((text,j)=>choice(text,()=>{
-      translation.push(j);
-      if(translation.length===3) changeScene(3);
-      else {render();$('board').querySelector('button').focus();}
-    }));
-  } else {
-    $('intro').textContent=d.verdict[reply]; $('speech').textContent=report(d);
-    choice(d.copy,async()=>{
-      try { await navigator.clipboard.writeText(report(d)); $('notice').textContent=d.copied; }
-      catch { $('report').hidden=false; $('report').value=report(d); $('report').focus(); $('report').select(); $('notice').textContent=d.manual; }
-    });
-    action(d.again,()=>{reset();changeScene(0);});
-  }
-}
-reset();
-window.onLang=render;
+function loop(now){if(mode!=='play')return;tick(last?Math.min(.05,(now-last)/1000):0);last=now;draw();if(mode==='play')frame=requestAnimationFrame(loop)}
+el('start').onclick=play;el('pause').onclick=()=>stop('paused');el('left').onclick=()=>steer(-1);el('right').onclick=()=>steer(1);el('call').onclick=shout;
+document.addEventListener('keydown',e=>{if(mode!=='play'||e.target.closest('.langbox'))return;if(['ArrowLeft','ArrowRight',' ','Escape'].includes(e.key)){e.preventDefault();if(e.repeat)return;if(e.key===' ')shout();else if(e.key==='Escape')stop('paused');else steer(e.key==='ArrowLeft'?-1:1)}});
+let touchX=null;canvas.onpointerdown=e=>{touchX=e.clientX;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointerup=e=>{if(mode==='play'&&touchX!==null){const dx=e.clientX-touchX;if(Math.abs(dx)>18)steer(Math.sign(dx));else shout()}touchX=null};canvas.onpointercancel=()=>{touchX=null};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')stop('paused')});
+window.onLang=()=>{ui();draw()};window.addEventListener('resize',draw);
 </script></body></html>
