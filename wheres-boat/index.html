@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where’s Boat after the fancon? · My Sea</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#cefbf1,transparent 62%),linear-gradient(#d9ecff,#f4e9f5);color:#193c53;font:1rem/1.5 ui-rounded,system-ui,sans-serif}main{max-width:37rem;margin:auto;padding:1.4rem 1rem 3rem}a{color:#23566d}header{text-align:center;margin:2rem 0 1rem}h1{font-size:clamp(2.2rem,8vw,3.5rem);line-height:1.04;letter-spacing:-.04em;margin:.5rem 0}section{background:#fffefa;border:2px solid #a9d6d5;border-radius:24px;padding:clamp(1rem,4vw,2rem);box-shadow:0 7px #aed4dc}.meta{color:#276b6b;font-weight:700}h2{font-size:1.3rem;line-height:1.45}#choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}button{cursor:pointer;color:inherit;font:inherit}#choices button,#next{border:2px solid #aacdce;border-radius:16px;background:#eaf6f2;padding:.85rem;font-weight:650}#choices button span{display:block;font-size:2rem}#choices button:disabled{opacity:.55;cursor:default}#choices button.correct{opacity:1;background:#d3f5ce;border-color:#538854}#next{background:#214e60;color:white;width:100%}button:focus-visible,a:focus-visible{outline:3px solid #954385;outline-offset:3px}#feedback{min-height:1.6em}footer{margin-top:1.4rem;text-align:center}
+</style></head><body><main><div class="langbox"></div><header><div>🌊 My Sea · Fancon</div><h1 data-i18n="title"></h1><p data-i18n="rules"></p></header>
+<section><div id="progress" class="meta"></div><h2 id="clue" tabindex="-1"></h2><div id="choices"></div><p id="feedback" role="status"></p><button id="next" hidden></button></section><footer><a href="../narna-games/" data-i18n="back"></a></footer></main>
+<script>window.I18N={
+  "en": {
+    "title": "Where’s Boat after the fancon?",
+    "desc": "Follow the clues and find our missing captain.",
+    "rules": "Four sightings, four hiding places. Read the clue and pick a theory. Find Boat on your first guess for a point.",
+    "round": "Sighting",
+    "point": "First-guess finds",
+    "next": "Next sighting",
+    "finish": "See my score",
+    "again": "Play again",
+    "back": "All games",
+    "miss": "No Boat here. Try another theory!",
+    "found": "Found him!",
+    "end": "Case closed!",
+    "names": [
+      "Still asleep",
+      "With the otters",
+      "Reading My Sea",
+      "Sending an emoji"
+    ],
+    "clues": [
+      "His alarm went off three encores ago. A hand reached out from under the blanket and hit snooze.",
+      "A pair of sunglasses is floating past. Two little paws are keeping it dry.",
+      "The message has been seen. Everyone suddenly remembers their best behavior.",
+      "A typing bubble appears. Our captain is choosing his entire statement very carefully."
+    ],
+    "reveals": [
+      "“Five more minutes” meant five business days.",
+      "The last otter in the raft is suspiciously tall.",
+      "He’s been here reading our theories the whole time.",
+      "🫧 That’s it. That’s the whole statement."
+    ]
+  },
+  "pt": {
+    "title": "Cadê o Boat depois do fancon?",
+    "desc": "Siga as pistas e encontre o nosso capitão.",
+    "rules": "Quatro pistas, quatro esconderijos. Leia a pista e escolha uma teoria. Ache o Boat de primeira para ganhar um ponto.",
+    "round": "Pista",
+    "point": "Acertos de primeira",
+    "next": "Próxima pista",
+    "finish": "Ver resultado",
+    "again": "Jogar de novo",
+    "back": "Todos os jogos",
+    "miss": "O Boat não está aqui. Tente outra teoria!",
+    "found": "Achamos!",
+    "end": "Caso encerrado!",
+    "names": [
+      "Ainda dormindo",
+      "Com as lontras",
+      "Lendo o My Sea",
+      "Mandando um emoji"
+    ],
+    "clues": [
+      "O despertador já tocou três bis atrás. Uma mão saiu debaixo do cobertor e apertou a soneca.",
+      "Um par de óculos escuros passa boiando. Duas patinhas cuidam para ele não molhar.",
+      "A mensagem foi visualizada. Todo mundo de repente lembra de se comportar.",
+      "Apareceu um balão de digitação. Nosso capitão está escolhendo seu pronunciamento com muito cuidado."
+    ],
+    "reveals": [
+      "“Mais cinco minutinhos” eram cinco dias úteis.",
+      "A última lontra da fila é alta demais, né?",
+      "Ele estava aqui lendo nossas teorias o tempo todo.",
+      "🫧 Só isso. Esse foi o pronunciamento inteiro."
+    ]
+  },
+  "es": {
+    "title": "¿Dónde está Boat después del fancon?",
+    "desc": "Sigue las pistas y encuentra a nuestro capitán.",
+    "rules": "Cuatro pistas, cuatro escondites. Lee la pista y elige una teoría. Acierta a la primera para ganar un punto.",
+    "round": "Pista",
+    "point": "Aciertos a la primera",
+    "next": "Siguiente pista",
+    "finish": "Ver resultado",
+    "again": "Volver a jugar",
+    "back": "Todos los juegos",
+    "miss": "Aquí no está. ¡Prueba otra teoría!",
+    "found": "¡Lo encontramos!",
+    "end": "¡Caso cerrado!",
+    "names": [
+      "Sigue durmiendo",
+      "Con las nutrias",
+      "Leyendo My Sea",
+      "Enviando un emoji"
+    ],
+    "clues": [
+      "La alarma sonó hace tres bises. Una mano salió de debajo de la manta para posponerla.",
+      "Unas gafas de sol pasan flotando. Dos patitas evitan que se mojen.",
+      "Alguien ha leído el mensaje. De repente todo el mundo se acuerda de portarse bien.",
+      "Aparece la burbuja de escritura. Nuestro capitán elige su comunicado con mucho cuidado."
+    ],
+    "reveals": [
+      "«Cinco minutos más» eran cinco días hábiles.",
+      "La última nutria parece sospechosamente alta.",
+      "Llevaba todo este tiempo leyendo nuestras teorías.",
+      "🫧 Ya está. Ese era todo el comunicado."
+    ]
+  },
+  "th": {
+    "title": "หลังแฟนคอน โบ๊ทหายไปไหน?",
+    "desc": "ตามเบาะแสไปหากัปตันของพวกเรากัน",
+    "rules": "มีสี่เบาะแสกับสี่ที่ซ่อน อ่านเบาะแสแล้วเลือกคำตอบ ถ้าหาโบ๊ทเจอตั้งแต่ครั้งแรก ได้หนึ่งแต้ม",
+    "round": "เบาะแส",
+    "point": "จำนวนข้อที่ทายถูกในครั้งแรก",
+    "next": "เบาะแสถัดไป",
+    "finish": "ดูคะแนน",
+    "again": "เล่นอีกครั้ง",
+    "back": "เกมทั้งหมด",
+    "miss": "โบ๊ทไม่ได้อยู่ที่นี่ ลองทายใหม่!",
+    "found": "เจอแล้ว!",
+    "end": "ปิดคดี!",
+    "names": [
+      "ยังหลับอยู่",
+      "อยู่กับฝูงนาก",
+      "แอบอ่าน My Sea",
+      "กำลังส่งอีโมจิ"
+    ],
+    "clues": [
+      "นาฬิกาปลุกดังไปสามรอบแล้ว มีมือโผล่ออกมาจากใต้ผ้าห่มแล้วกดเลื่อนปลุกอีกที",
+      "แว่นกันแดดลอยผ่านมา มีอุ้งเท้าเล็ก ๆ สองข้างคอยประคองไม่ให้เปียก",
+      "ข้อความขึ้นว่าอ่านแล้ว จู่ ๆ ทุกคนก็เรียบร้อยขึ้นมาทันที",
+      "มีสัญลักษณ์ว่ากำลังพิมพ์ กัปตันกำลังเลือกคำแถลงอย่างพิถีพิถัน"
+    ],
+    "reveals": [
+      "ที่บอกว่าขออีกห้านาที จริง ๆ คือห้าวันทำการ",
+      "นากตัวสุดท้ายดูสูงผิดปกตินะ",
+      "เขาแอบอ่านที่พวกเราเดากันมาตลอดเลย",
+      "🫧 จบแล้ว นี่แหละคำแถลงทั้งหมด"
+    ]
+  }
+};</script>
+<script src="../shared/lang.js"></script><script>
+const icons = ['😴','🦦','🤳','🫧'];
+const get = id => document.getElementById(id);
+let order, round, score, guesses;
+function start() {
+  order = [0,1,2,3];
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  round = 0;
+  score = 0;
+  guesses = new Set();
+}
+function render() {
+  const d = window.I18N[window.LANG];
+  const key = order[round];
+  const done = round === order.length;
+  const found = guesses.has(key);
+  get('choices').replaceChildren();
+  get('progress').textContent = done ? d.point + ' · ' + score + '/4' : d.round + ' ' + (round+1) + '/4';
+  get('clue').textContent = done ? d.end : d.clues[key];
+  get('feedback').textContent = done ? icons.join(' ') : found ? d.found + ' ' + d.reveals[key] : guesses.size ? d.miss : '';
+  get('next').hidden = !(done || found);
+  get('next').textContent = done ? d.again : round === 3 ? d.finish : d.next;
+  if (done) return;
+  icons.forEach((icon, i) => {
+    const button = document.createElement('button');
+    const symbol = document.createElement('span');
+    symbol.textContent = icon;
+    symbol.setAttribute('aria-hidden','true');
+    button.append(symbol, d.names[i]);
+    button.disabled = found || guesses.has(i);
+    if(found && i === key) button.className = 'correct';
+    button.onclick = () => {
+      if(i === key && guesses.size === 0) score++;
+      guesses.add(i);
+      render();
+      (get('next').hidden ? get('choices').querySelector('button:enabled') : get('next')).focus();
+    };
+    get('choices').append(button);
+  });
+}
+get('next').onclick = () => {
+  if(round === order.length) start();
+  else { round++; guesses.clear(); }
+  render();
+  get('clue').focus();
+};
+start();
+window.onLang = render;
+</script></body></html>
