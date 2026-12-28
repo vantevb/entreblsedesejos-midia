@@ -1,189 +1,323 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Where’s Boat after the fancon? · My Sea</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where’s Boat? · My Sea</title><meta name="theme-color" content="#063c50">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#cefbf1,transparent 62%),linear-gradient(#d9ecff,#f4e9f5);color:#193c53;font:1rem/1.5 ui-rounded,system-ui,sans-serif}main{max-width:37rem;margin:auto;padding:1.4rem 1rem 3rem}a{color:#23566d}header{text-align:center;margin:2rem 0 1rem}h1{font-size:clamp(2.2rem,8vw,3.5rem);line-height:1.04;letter-spacing:-.04em;margin:.5rem 0}section{background:#fffefa;border:2px solid #a9d6d5;border-radius:24px;padding:clamp(1rem,4vw,2rem);box-shadow:0 7px #aed4dc}.meta{color:#276b6b;font-weight:700}h2{font-size:1.3rem;line-height:1.45}#choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}button{cursor:pointer;color:inherit;font:inherit}#choices button,#next{border:2px solid #aacdce;border-radius:16px;background:#eaf6f2;padding:.85rem;font-weight:650}#choices button span{display:block;font-size:2rem}#choices button:disabled{opacity:.55;cursor:default}#choices button.correct{opacity:1;background:#d3f5ce;border-color:#538854}#next{background:#214e60;color:white;width:100%}button:focus-visible,a:focus-visible{outline:3px solid #954385;outline-offset:3px}#feedback{min-height:1.6em}footer{margin-top:1.4rem;text-align:center}
-</style></head><body><main><div class="langbox"></div><header><div>🌊 My Sea · Fancon</div><h1 data-i18n="title"></h1><p data-i18n="rules"></p></header>
-<section><div id="progress" class="meta"></div><h2 id="clue" tabindex="-1"></h2><div id="choices"></div><p id="feedback" role="status"></p><button id="next" hidden></button></section><footer><a href="../narna-games/" data-i18n="back"></a></footer></main>
+*{box-sizing:border-box}body{margin:0;color:#153e4b;background:#063c50;font:1rem/1.5 system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 85% 4%,#087883,transparent 52%),repeating-radial-gradient(ellipse at -40% 80%,transparent 0 25px,#ffffff09 26px 27px,transparent 28px 50px)}main{max-width:36rem;margin:auto;padding:1.3rem 1rem 3rem}header{color:#f7f3df;margin:1.3rem 0}.brand{font-weight:800;letter-spacing:.16em;font-size:.78rem;color:#a9e8db}h1{font:700 clamp(3rem,11vw,4.7rem)/1.05 Georgia,serif;letter-spacing:-.055em;margin:.25rem 0}section{border-radius:22px;background:#fff9e9;padding:clamp(1.1rem,5vw,2rem);box-shadow:0 7px 0 #032d3b}.step{font-weight:750;color:#316b70;font-size:.85rem}h2{font:700 2rem/1.12 Georgia,serif;margin:.65rem 0}p{margin:.75rem 0 1rem}button{font:inherit;cursor:pointer;border:2px solid #8eb8b0;border-radius:12px;color:inherit;background:white;padding:.8rem;font-weight:650}button:focus-visible,a:focus-visible{outline:3px solid #e58237;outline-offset:2px}button:disabled{cursor:default}#board{display:grid;gap:.55rem}.tiles{grid-template-columns:repeat(3,1fr)}.tiles button{font-size:2rem;min-height:4rem;background:#d8ede3}.tiles button.open{background:#fff;border-color:#d18a43}.tiles button.paired{background:#c2e5cd;border-color:#558b77}.choices button{text-align:left}.action{background:#154d5c;color:white;border-color:#154d5c;width:100%}#speech:not(:empty){border-left:4px solid #e38550;background:#fff1d6;padding:.8rem 1rem;margin:1rem 0;white-space:pre-line}#notice{color:#365f60}footer{text-align:center;margin:1.5rem}footer a{color:white}button[hidden]{display:none}.langbox .langpick{justify-content:flex-end}#report{width:100%;height:7rem;font:inherit}
+</style></head><body><main><div class="langbox"></div><header><div class="brand">MY SEA 🌊 FANCON</div><h1 data-i18n="title"></h1></header><section><div class="step" id="step"></div><h2 id="heading" tabindex="-1"></h2><p id="intro"></p><div id="board"></div><div id="speech" aria-live="polite"></div><p id="notice" role="status"></p><textarea id="report" aria-label="My Sea" readonly hidden></textarea><button id="action" class="action" hidden></button></section><footer><a href="../narna-games/" data-i18n="back"></a></footer></main>
 <script>window.I18N={
   "en": {
-    "title": "Where’s Boat after the fancon?",
-    "desc": "Follow the clues and find our missing captain.",
-    "rules": "Four sightings, four hiding places. Read the clue and pick a theory. Find Boat on your first guess for a point.",
-    "round": "Sighting",
-    "point": "First-guess finds",
-    "next": "Next sighting",
-    "finish": "See my score",
-    "again": "Play again",
+    "title": "Where’s Boat?",
     "back": "All games",
-    "miss": "No Boat here. Try another theory!",
-    "found": "Found him!",
-    "end": "Case closed!",
-    "names": [
-      "Still asleep",
-      "With the otters",
-      "Reading My Sea",
-      "Sending an emoji"
+    "acts": [
+      "The otter half",
+      "The rebellion",
+      "Emoji forensics",
+      "Your sea report"
     ],
-    "clues": [
-      "His alarm went off three encores ago. A hand reached out from under the blanket and hit snooze.",
-      "A pair of sunglasses is floating past. Two little paws are keeping it dry.",
-      "The message has been seen. Everyone suddenly remembers their best behavior.",
-      "A typing bubble appears. Our captain is choosing his entire statement very carefully."
+    "lines": [
+      "“He floats my boat.” Someone left three pairs of clues at the dock. Flip two shells at a time to find the matching pairs.",
+      "Boat is online. The Narnas have exactly one message to explain the chaos. What do you send?",
+      "Mr. Yongyut has replied. With three emojis. Tap a meaning for each one to write your wildly unofficial translation."
     ],
-    "reveals": [
-      "“Five more minutes” meant five business days.",
-      "The last otter in the raft is suspiciously tall.",
-      "He’s been here reading our theories the whole time.",
-      "🫧 That’s it. That’s the whole statement."
-    ]
+    "pair": "Pairs",
+    "tries": "Tries",
+    "shell": "Shell",
+    "match": "A match!",
+    "miss": "Two strangers at sea. Try another shell.",
+    "next": "Follow the trail →",
+    "caught": "Found his otter half. Pun absolutely intended.",
+    "options": [
+      "🏛️ Welcome to the temple, your divinity.",
+      "🫡 Calling off my rebellion before I get kicked out.",
+      "🦦 Your emotional support otter is here."
+    ],
+    "responses": [
+      "The sea creatures bow. One crab asks if the temple validates parking.",
+      "The captain has seen your message. Someone in LINE has already started a second rebellion.",
+      "“My otter half?” Somewhere, a Greek god just snorted."
+    ],
+    "meanings": [
+      [
+        "🫧 I’m alive",
+        "🫧 I plead the fifth"
+      ],
+      [
+        "👀 I read everything",
+        "👀 Send gossip"
+      ],
+      [
+        "🦦 Save me a seat",
+        "🦦 Send my otter half"
+      ]
+    ],
+    "verdict": [
+      "Temple keeper",
+      "Retired rebel (for now)",
+      "Emotional support otter"
+    ],
+    "again": "Play again",
+    "copy": "Copy my report",
+    "copied": "Copied!",
+    "manual": "Select and copy your report below.",
+    "found": "Found Boat lurking in My Sea.",
+    "move": "Next pair",
+    "assemble": "Decode the reply →",
+    "emoji": "Emoji"
   },
   "pt": {
-    "title": "Cadê o Boat depois do fancon?",
-    "desc": "Siga as pistas e encontre o nosso capitão.",
-    "rules": "Quatro pistas, quatro esconderijos. Leia a pista e escolha uma teoria. Ache o Boat de primeira para ganhar um ponto.",
-    "round": "Pista",
-    "point": "Acertos de primeira",
-    "next": "Próxima pista",
-    "finish": "Ver resultado",
-    "again": "Jogar de novo",
+    "title": "Cadê o Boat?",
     "back": "Todos os jogos",
-    "miss": "O Boat não está aqui. Tente outra teoria!",
-    "found": "Achamos!",
-    "end": "Caso encerrado!",
-    "names": [
-      "Ainda dormindo",
-      "Com as lontras",
-      "Lendo o My Sea",
-      "Mandando um emoji"
+    "acts": [
+      "A metade lontra",
+      "A rebelião",
+      "Perícia de emojis",
+      "Seu relatório do mar"
     ],
-    "clues": [
-      "O despertador já tocou três bis atrás. Uma mão saiu debaixo do cobertor e apertou a soneca.",
-      "Um par de óculos escuros passa boiando. Duas patinhas cuidam para ele não molhar.",
-      "A mensagem foi visualizada. Todo mundo de repente lembra de se comportar.",
-      "Apareceu um balão de digitação. Nosso capitão está escolhendo seu pronunciamento com muito cuidado."
+    "lines": [
+      "“He floats my boat.” Deixaram três pares de pistas no cais. Vire duas conchas por vez e encontre os pares.",
+      "O Boat tá online. As Narnas têm direito a UMA mensagem pra explicar o caos. O que você manda?",
+      "O senhor Yongyut respondeu. Com três emojis. Escolha um sentido pra cada um e faça sua interpretação nada oficial."
     ],
-    "reveals": [
-      "“Mais cinco minutinhos” eram cinco dias úteis.",
-      "A última lontra da fila é alta demais, né?",
-      "Ele estava aqui lendo nossas teorias o tempo todo.",
-      "🫧 Só isso. Esse foi o pronunciamento inteiro."
-    ]
+    "pair": "Pares",
+    "tries": "Tentativas",
+    "shell": "Concha",
+    "match": "Deu par!",
+    "miss": "Esses dois nem se conhecem. Tente outra concha.",
+    "next": "Seguir a pista →",
+    "caught": "Achamos a otter half dele. Sim, o trocadilho foi de propósito.",
+    "options": [
+      "🏛️ Bem-vindo ao templo, vossa divindade.",
+      "🫡 Encerrando minha rebelião antes que me expulsem.",
+      "🦦 Sua lontra de apoio emocional chegou."
+    ],
+    "responses": [
+      "As criaturas do mar se curvam. Um caranguejo pergunta se o templo paga o estacionamento.",
+      "O capitão visualizou. No LINE já começaram outra rebelião.",
+      "“Minha otter half?” Em algum lugar, um deus grego riu pelo nariz."
+    ],
+    "meanings": [
+      [
+        "🫧 Tô vivo",
+        "🫧 Só falo com meu advogado"
+      ],
+      [
+        "👀 Eu li tudo",
+        "👀 Manda a fofoca"
+      ],
+      [
+        "🦦 Guarda meu lugar",
+        "🦦 Chama minha metade lontra"
+      ]
+    ],
+    "verdict": [
+      "Guardiã do templo",
+      "Rebelde aposentada (por enquanto)",
+      "Lontra de apoio emocional"
+    ],
+    "again": "Jogar de novo",
+    "copy": "Copiar meu relatório",
+    "copied": "Copiado!",
+    "manual": "Selecione e copie o relatório abaixo.",
+    "found": "Achei o Boat espiando o My Sea.",
+    "move": "Próximo par",
+    "assemble": "Decifrar a resposta →",
+    "emoji": "Emoji"
   },
   "es": {
-    "title": "¿Dónde está Boat después del fancon?",
-    "desc": "Sigue las pistas y encuentra a nuestro capitán.",
-    "rules": "Cuatro pistas, cuatro escondites. Lee la pista y elige una teoría. Acierta a la primera para ganar un punto.",
-    "round": "Pista",
-    "point": "Aciertos a la primera",
-    "next": "Siguiente pista",
-    "finish": "Ver resultado",
-    "again": "Volver a jugar",
+    "title": "¿Dónde está Boat?",
     "back": "Todos los juegos",
-    "miss": "Aquí no está. ¡Prueba otra teoría!",
-    "found": "¡Lo encontramos!",
-    "end": "¡Caso cerrado!",
-    "names": [
-      "Sigue durmiendo",
-      "Con las nutrias",
-      "Leyendo My Sea",
-      "Enviando un emoji"
+    "acts": [
+      "Su media nutria",
+      "La rebelión",
+      "Descifrando emojis",
+      "Tu informe del mar"
     ],
-    "clues": [
-      "La alarma sonó hace tres bises. Una mano salió de debajo de la manta para posponerla.",
-      "Unas gafas de sol pasan flotando. Dos patitas evitan que se mojen.",
-      "Alguien ha leído el mensaje. De repente todo el mundo se acuerda de portarse bien.",
-      "Aparece la burbuja de escritura. Nuestro capitán elige su comunicado con mucho cuidado."
+    "lines": [
+      "“He floats my boat.” Alguien dejó tres pares de pistas en el muelle. Voltea dos conchas por turno para encontrar las parejas.",
+      "Boat está en línea. Las Narnas tienen UN mensaje para explicar el caos. ¿Qué le mandas?",
+      "El señor Yongyut ha respondido con tres emojis. Elige un significado para cada uno e inventa tu traducción extraoficial."
     ],
-    "reveals": [
-      "«Cinco minutos más» eran cinco días hábiles.",
-      "La última nutria parece sospechosamente alta.",
-      "Llevaba todo este tiempo leyendo nuestras teorías.",
-      "🫧 Ya está. Ese era todo el comunicado."
-    ]
+    "pair": "Pares",
+    "tries": "Intentos",
+    "shell": "Concha",
+    "match": "¡Una pareja!",
+    "miss": "Estos dos ni se conocen. Prueba otra concha.",
+    "next": "Seguir la pista →",
+    "caught": "Encontramos a su otter half. Sí, el juego de palabras era intencional.",
+    "options": [
+      "🏛️ Bienvenido al templo, su divinidad.",
+      "🫡 Cancelo mi rebelión antes de que me echen.",
+      "🦦 Llegó tu nutria de apoyo emocional."
+    ],
+    "responses": [
+      "Las criaturas se inclinan. Un cangrejo pregunta si el templo paga el estacionamiento.",
+      "El capitán lo ha leído. En LINE ya organizaron otra rebelión.",
+      "«¿Mi media nutria?» En algún lugar, un dios griego soltó una risita."
+    ],
+    "meanings": [
+      [
+        "🫧 Sigo vivo",
+        "🫧 Sin comentarios"
+      ],
+      [
+        "👀 Lo leí todo",
+        "👀 Cuenta el chisme"
+      ],
+      [
+        "🦦 Guárdame sitio",
+        "🦦 Llama a mi media nutria"
+      ]
+    ],
+    "verdict": [
+      "Guardiana del templo",
+      "Rebelde retirada (por ahora)",
+      "Nutria de apoyo emocional"
+    ],
+    "again": "Volver a jugar",
+    "copy": "Copiar mi informe",
+    "copied": "¡Copiado!",
+    "manual": "Selecciona y copia el informe de abajo.",
+    "found": "Encontré a Boat leyendo My Sea a escondidas.",
+    "move": "Siguiente par",
+    "assemble": "Descifrar la respuesta →",
+    "emoji": "Emoji"
   },
   "th": {
-    "title": "หลังแฟนคอน โบ๊ทหายไปไหน?",
-    "desc": "ตามเบาะแสไปหากัปตันของพวกเรากัน",
-    "rules": "มีสี่เบาะแสกับสี่ที่ซ่อน อ่านเบาะแสแล้วเลือกคำตอบ ถ้าหาโบ๊ทเจอตั้งแต่ครั้งแรก ได้หนึ่งแต้ม",
-    "round": "เบาะแส",
-    "point": "จำนวนข้อที่ทายถูกในครั้งแรก",
-    "next": "เบาะแสถัดไป",
-    "finish": "ดูคะแนน",
-    "again": "เล่นอีกครั้ง",
+    "title": "โบ๊ทหายไปไหน?",
     "back": "เกมทั้งหมด",
-    "miss": "โบ๊ทไม่ได้อยู่ที่นี่ ลองทายใหม่!",
-    "found": "เจอแล้ว!",
-    "end": "ปิดคดี!",
-    "names": [
-      "ยังหลับอยู่",
-      "อยู่กับฝูงนาก",
-      "แอบอ่าน My Sea",
-      "กำลังส่งอีโมจิ"
+    "acts": [
+      "นากคู่ใจ",
+      "กบฏกลางทะเล",
+      "ถอดรหัสอีโมจิ",
+      "รายงานจากทะเล"
     ],
-    "clues": [
-      "นาฬิกาปลุกดังไปสามรอบแล้ว มีมือโผล่ออกมาจากใต้ผ้าห่มแล้วกดเลื่อนปลุกอีกที",
-      "แว่นกันแดดลอยผ่านมา มีอุ้งเท้าเล็ก ๆ สองข้างคอยประคองไม่ให้เปียก",
-      "ข้อความขึ้นว่าอ่านแล้ว จู่ ๆ ทุกคนก็เรียบร้อยขึ้นมาทันที",
-      "มีสัญลักษณ์ว่ากำลังพิมพ์ กัปตันกำลังเลือกคำแถลงอย่างพิถีพิถัน"
+    "lines": [
+      "“He floats my boat.” มีเบาะแสสามคู่ที่ท่าเรือ เปิดเปลือกหอยครั้งละสองใบเพื่อจับคู่ให้ครบ",
+      "โบ๊ทออนไลน์แล้ว! เหล่า Narna ส่งข้อความแก้ตัวได้แค่ครั้งเดียว จะพิมพ์ว่าอะไรดี?",
+      "คุณยงยุทธตอบแล้ว ด้วยอีโมจิสามตัว! เลือกความหมายให้แต่ละตัว แล้วแปลตามใจได้เลย"
     ],
-    "reveals": [
-      "ที่บอกว่าขออีกห้านาที จริง ๆ คือห้าวันทำการ",
-      "นากตัวสุดท้ายดูสูงผิดปกตินะ",
-      "เขาแอบอ่านที่พวกเราเดากันมาตลอดเลย",
-      "🫧 จบแล้ว นี่แหละคำแถลงทั้งหมด"
-    ]
+    "pair": "คู่",
+    "tries": "จำนวนครั้ง",
+    "shell": "เปลือกหอย",
+    "match": "เจอคู่แล้ว!",
+    "miss": "สองตัวนี้ยังไม่รู้จักกันเลย ลองเปิดใหม่",
+    "next": "ตามรอยต่อ →",
+    "caught": "เจอ otter half ของเขาแล้ว ตั้งใจเล่นมุกจริง ๆ นะ",
+    "options": [
+      "🏛️ ยินดีต้อนรับสู่วิหารค่ะ ท่านเทพ",
+      "🫡 ขอยุติการกบฏก่อนโดนไล่ออกจากกลุ่ม",
+      "🦦 นากคู่ใจมารายงานตัวแล้วค่ะ"
+    ],
+    "responses": [
+      "สัตว์ทะเลก้มคำนับ ปูตัวหนึ่งถามว่าวิหารออกค่าจอดรถให้ไหม",
+      "กัปตันอ่านแล้ว ทาง LINE เริ่มกบฏรอบใหม่แล้วด้วย",
+      "“นากคู่ใจของผมเหรอ?” เทพกรีกที่ไหนสักแห่งหลุดขำ"
+    ],
+    "meanings": [
+      [
+        "🫧 ยังอยู่ครับ",
+        "🫧 ขอไม่ให้การ"
+      ],
+      [
+        "👀 อ่านหมดแล้ว",
+        "👀 ขอฟังเรื่องเมาท์หน่อย"
+      ],
+      [
+        "🦦 จองที่ให้ด้วย",
+        "🦦 เรียกนากคู่ใจมาที"
+      ]
+    ],
+    "verdict": [
+      "ผู้ดูแลวิหาร",
+      "อดีตกบฏ (ชั่วคราว)",
+      "นากคู่ใจ"
+    ],
+    "again": "เล่นอีกครั้ง",
+    "copy": "คัดลอกรายงาน",
+    "copied": "คัดลอกแล้ว!",
+    "manual": "เลือกข้อความรายงานด้านล่างแล้วคัดลอก",
+    "found": "เจอโบ๊ทแอบอ่าน My Sea อยู่!",
+    "move": "เปิดคู่ถัดไป",
+    "assemble": "ถอดรหัสคำตอบ →",
+    "emoji": "อีโมจิ"
   }
-};</script>
-<script src="../shared/lang.js"></script><script>
-const icons = ['😴','🦦','🤳','🫧'];
-const get = id => document.getElementById(id);
-let order, round, score, guesses;
-function start() {
-  order = [0,1,2,3];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
+};</script><script src="../shared/lang.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const icons = ['🦦','⛵','🕶️'];
+let scene, deck, opened, matched, attempts, reply, translation;
+function reset() {
+  scene=0; deck=[0,0,1,1,2,2]; opened=[]; matched=new Set(); attempts=0; reply=null; translation=[];
+  for(let i=deck.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [deck[i],deck[j]]=[deck[j],deck[i]];
   }
-  round = 0;
-  score = 0;
-  guesses = new Set();
+}
+function changeScene(n) { scene=n; render(); $('heading').focus(); }
+function choice(text, click) {
+  const button=document.createElement('button');
+  button.textContent=text; button.onclick=click; $('board').append(button);
+  return button;
+}
+function action(label, click) {
+  $('action').hidden=false; $('action').textContent=label; $('action').onclick=click;
+}
+function report(d) {
+  return [d.found, d.verdict[reply], translation.map((v,i)=>d.meanings[i][v]).join(' · '),d.tries+' '+attempts].join('\n');
+}
+function showMemory(d) {
+  $('board').className='tiles';
+  deck.forEach((value,i)=>{
+    const paired=matched.has(value), visible=paired || opened.includes(i);
+    const button=choice(visible?icons[value]:'🐚',()=>{
+      opened.push(i);
+      if(opened.length===2) {
+        attempts++;
+        if(deck[opened[0]]===deck[opened[1]]) matched.add(value);
+      }
+      render();
+      const target=$('action').hidden?$('board').querySelector('button:enabled'):$('action');
+      target?.focus();
+    });
+    button.disabled=paired || visible || opened.length===2;
+    button.className=paired?'paired':visible?'open':'';
+    button.setAttribute('aria-label',d.shell+' '+(i+1)+(visible?' '+icons[value]:''));
+  });
+  $('step').textContent+=' · '+d.pair+' '+matched.size+'/3';
+  if(matched.size===3) { $('speech').textContent=d.caught; action(d.next,()=>changeScene(1)); }
+  else if(opened.length===2) {
+    $('notice').textContent=deck[opened[0]]===deck[opened[1]]?d.match:d.miss;
+    action(d.move,()=>{opened=[];render();$('board').querySelector('button:enabled').focus();});
+  }
 }
 function render() {
-  const d = window.I18N[window.LANG];
-  const key = order[round];
-  const done = round === order.length;
-  const found = guesses.has(key);
-  get('choices').replaceChildren();
-  get('progress').textContent = done ? d.point + ' · ' + score + '/4' : d.round + ' ' + (round+1) + '/4';
-  get('clue').textContent = done ? d.end : d.clues[key];
-  get('feedback').textContent = done ? icons.join(' ') : found ? d.found + ' ' + d.reveals[key] : guesses.size ? d.miss : '';
-  get('next').hidden = !(done || found);
-  get('next').textContent = done ? d.again : round === 3 ? d.finish : d.next;
-  if (done) return;
-  icons.forEach((icon, i) => {
-    const button = document.createElement('button');
-    const symbol = document.createElement('span');
-    symbol.textContent = icon;
-    symbol.setAttribute('aria-hidden','true');
-    button.append(symbol, d.names[i]);
-    button.disabled = found || guesses.has(i);
-    if(found && i === key) button.className = 'correct';
-    button.onclick = () => {
-      if(i === key && guesses.size === 0) score++;
-      guesses.add(i);
-      render();
-      (get('next').hidden ? get('choices').querySelector('button:enabled') : get('next')).focus();
-    };
-    get('choices').append(button);
-  });
+  const d=window.I18N[window.LANG];
+  $('board').replaceChildren(); $('board').className='choices';
+  $('heading').textContent=d.acts[scene]; $('intro').textContent=d.lines[scene]||'';
+  $('step').textContent=scene<3?(scene+1)+' / 3':'⚓ MY SEA';
+  $('notice').textContent=''; $('speech').textContent=''; $('action').hidden=true; $('report').hidden=true;
+  if(scene===0) return showMemory(d);
+  if(scene===1) {
+    d.options.forEach((text,i)=>{const b=choice(text,()=>{reply=i;render();$('action').focus();});b.disabled=reply!==null;});
+    if(reply!==null) { $('speech').textContent=d.responses[reply]; action(d.assemble,()=>changeScene(2)); }
+  } else if(scene===2) {
+    const i=translation.length;
+    $('step').textContent+=' · '+d.emoji+' '+(i+1)+'/3';
+    $('speech').textContent=translation.map((v,j)=>d.meanings[j][v]).join(' · ');
+    d.meanings[i].forEach((text,j)=>choice(text,()=>{
+      translation.push(j);
+      if(translation.length===3) changeScene(3);
+      else {render();$('board').querySelector('button').focus();}
+    }));
+  } else {
+    $('intro').textContent=d.verdict[reply]; $('speech').textContent=report(d);
+    choice(d.copy,async()=>{
+      try { await navigator.clipboard.writeText(report(d)); $('notice').textContent=d.copied; }
+      catch { $('report').hidden=false; $('report').value=report(d); $('report').focus(); $('report').select(); $('notice').textContent=d.manual; }
+    });
+    action(d.again,()=>{reset();changeScene(0);});
+  }
 }
-get('next').onclick = () => {
-  if(round === order.length) start();
-  else { round++; guesses.clear(); }
-  render();
-  get('clue').focus();
-};
-start();
-window.onLang = render;
+reset();
+window.onLang=render;
 </script></body></html>
